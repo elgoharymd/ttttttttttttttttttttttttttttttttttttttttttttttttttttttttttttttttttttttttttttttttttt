@@ -275,7 +275,7 @@
 
         .overlay.active { display: block; }
 
-        /* Slides */
+        /* Slides with Convex Design */
         .slide {
             position: absolute;
             top: 0;
@@ -295,14 +295,16 @@
             transition: visibility 0s linear 0s;
         }
 
+        /* Convex Image Style - محدب ومقوس بشكل فني */
         .slide-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             filter: brightness(0.65);
-            border-radius: 0 0 60px 60px;
+            border-radius: 0 0 80px 80px;
             transform: scale(1.02);
             transition: transform 8s ease;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 88%, 50% 100%, 0% 88%);
         }
         
         .slide.active .slide-img {
@@ -311,7 +313,7 @@
 
         .slide-overlay {
             position: absolute;
-            bottom: 30%;
+            bottom: 25%;
             right: 10%;
             left: 10%;
             text-align: center;
@@ -355,6 +357,7 @@
         .slider-btn.prev { left: 30px; }
         .slider-btn.next { right: 30px; }
 
+        /* Semi-circular Dots - أزرار نصف دائرية */
         .slider-dots {
             position: absolute;
             bottom: 30px;
@@ -363,20 +366,25 @@
             display: flex;
             gap: 12px;
             z-index: 20;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 40px;
         }
 
         .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 10px;
+            width: 30px;
+            height: 8px;
+            border-radius: 20px;
             background: rgba(255,255,255,0.5);
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
         }
 
         .dot.active {
-            width: 30px;
+            width: 50px;
             background: var(--gold);
+            box-shadow: 0 0 10px rgba(201, 160, 61, 0.5);
         }
 
         /* Main Content */
@@ -388,17 +396,52 @@
             z-index: 2;
         }
 
-        /* Section Styles */
+        /* Section Styles with individual animations */
         .section-block {
             margin-bottom: 6rem;
             opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
         }
 
         .section-block.visible {
             opacity: 1;
-            transform: translateY(0);
+        }
+
+        /* Individual animation classes for each section - Always visible */
+        .section-block {
+            opacity: 0;
+            transform-origin: center;
+        }
+        
+        .section-animate-1 { animation: fadeInLeftPremium 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards !important; }
+        .section-animate-2 { animation: fadeInRightPremium 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards !important; }
+        .section-animate-3 { animation: zoomInRotate 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) forwards !important; }
+        .section-animate-4 { animation: flipInYCustom 0.8s ease forwards !important; }
+        .section-animate-5 { animation: bounceSlideUp 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards !important; }
+        .section-animate-6 { animation: scaleBlurIn 0.9s ease forwards !important; }
+
+        @keyframes fadeInLeftPremium {
+            from { opacity: 0; transform: translateX(-80px) rotate(-2deg); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) rotate(0); filter: blur(0); }
+        }
+        @keyframes fadeInRightPremium {
+            from { opacity: 0; transform: translateX(80px) rotate(2deg); filter: blur(5px); }
+            to { opacity: 1; transform: translateX(0) rotate(0); filter: blur(0); }
+        }
+        @keyframes zoomInRotate {
+            from { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        @keyframes flipInYCustom {
+            from { opacity: 0; transform: perspective(400px) rotateY(90deg); }
+            to { opacity: 1; transform: perspective(400px) rotateY(0); }
+        }
+        @keyframes bounceSlideUp {
+            from { opacity: 0; transform: translateY(100px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes scaleBlurIn {
+            from { opacity: 0; transform: scale(0.5); filter: blur(8px); }
+            to { opacity: 1; transform: scale(1); filter: blur(0); }
         }
 
         .section-title {
@@ -511,6 +554,11 @@
             overflow: hidden;
             margin-bottom: 1rem;
         }
+        
+        /* Remove HTML tags from card description */
+        .card-desc p, .card-desc div {
+            display: inline;
+        }
 
         .card-footer {
             display: flex;
@@ -539,7 +587,7 @@
             color: var(--gold);
         }
 
-        /* Location Section Premium */
+        /* Location Section Premium with fixed map */
         .location-wrapper {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -581,11 +629,19 @@
             font-size: 1.2rem;
         }
 
+        .map-container {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            background: #e2e8f0;
+        }
+        
         .map-container iframe {
             width: 100%;
             height: 100%;
             min-height: 400px;
             border: none;
+            display: block;
         }
 
         /* Footer */
@@ -856,7 +912,11 @@
             .main-content { padding: 2rem 1rem; }
             .section-title h2 { font-size: 1.5rem; }
             .location-wrapper { grid-template-columns: 1fr; }
-            .slide-img { border-radius: 0 0 30px 30px; }
+            .slide-img { border-radius: 0 0 40px 40px; clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 50% 100%, 0% 90%); }
+            .slider-dots { padding: 5px 15px; }
+            .dot { width: 20px; }
+            .dot.active { width: 35px; }
+            .map-container, .map-container iframe { min-height: 300px; }
         }
     </style>
 </head>
@@ -1015,56 +1075,55 @@
         let sectionsData = [];
         let slidesData = [];
         let isAnimating = false;
+        let globalAnimationCounter = 0;
 
-        // ========== FIXED: YouTube URL Converter ==========
+        // Helper function to strip HTML tags from text
+        function stripHtml(html) {
+            if (!html) return '';
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        // Helper function to convert YouTube URL to embed URL
         function getYouTubeEmbedUrl(url) {
             if (!url) return null;
-            
-            // Extract video ID from various YouTube URL formats
-            let videoId = null;
-            
-            // Pattern 1: youtube.com/watch?v=VIDEO_ID
-            let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([^&\n?#]+)/);
-            if (match && match[1]) {
-                videoId = match[1];
+            let videoId = '';
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
+                /youtube\.com\/watch\?.*v=([^&\n?#]+)/,
+                /youtube\.com\/shorts\/([^&\n?#]+)/
+            ];
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match && match[1]) {
+                    videoId = match[1];
+                    break;
+                }
             }
-            
-            // Pattern 2: youtube.com/watch?params&v=VIDEO_ID
-            if (!videoId) {
-                match = url.match(/[?&]v=([^&]+)/);
-                if (match && match[1]) videoId = match[1];
-            }
-            
             if (videoId) {
-                // Clean video ID (remove any extra parameters)
-                videoId = videoId.split('?')[0].split('&')[0];
-                return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&enablejsapi=1`;
+                return `https://www.youtube.com/embed/${videoId}?rel=0&enablejsapi=1`;
             }
-            
-            // If already an embed URL, return as is
-            if (url.includes('youtube.com/embed/')) {
-                return url.includes('?') ? url + '&autoplay=1' : url + '?autoplay=1';
-            }
-            
             return url;
         }
         
-        // Get YouTube thumbnail
+        // Helper to get YouTube thumbnail
         function getYouTubeThumbnail(url) {
             if (!url) return null;
-            let videoId = null;
-            
-            let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([^&\n?#]+)/);
-            if (match && match[1]) {
-                videoId = match[1];
+            let videoId = '';
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
+                /youtube\.com\/watch\?.*v=([^&\n?#]+)/,
+                /youtube\.com\/shorts\/([^&\n?#]+)/
+            ];
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match && match[1]) {
+                    videoId = match[1];
+                    break;
+                }
             }
-            if (!videoId) {
-                match = url.match(/[?&]v=([^&]+)/);
-                if (match && match[1]) videoId = match[1];
-            }
-            
             if (videoId) {
-                videoId = videoId.split('?')[0].split('&')[0];
                 return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
             }
             return null;
@@ -1093,9 +1152,59 @@
             await loadAllData();
             setupEvents();
             startSlider();
-            setupScrollReveal();
+            runAlwaysAnimationSystem();
             setupHeaderScroll();
         });
+
+        // System that runs animations always, even after content updates
+        function runAlwaysAnimationSystem() {
+            observeAllSections();
+            
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.addedNodes.length) {
+                        observeAllSections();
+                    }
+                });
+            });
+            
+            observer.observe(document.getElementById('mainContent'), { childList: true, subtree: true });
+        }
+        
+        function observeAllSections() {
+            const sections = document.querySelectorAll('.section-block');
+            
+            const intersectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const section = entry.target;
+                        if (!section.hasAttribute('data-animated')) {
+                            const animNumber = (globalAnimationCounter % 6) + 1;
+                            const animClass = `section-animate-${animNumber}`;
+                            section.classList.add(animClass);
+                            section.setAttribute('data-animated', 'true');
+                            globalAnimationCounter++;
+                            
+                            const cards = section.querySelectorAll('.card');
+                            if (cards.length) {
+                                gsap.fromTo(cards, 
+                                    { opacity: 0, y: 40, scale: 0.95 },
+                                    { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.2)", clearProps: "all" }
+                                );
+                            }
+                            intersectionObserver.unobserve(section);
+                        }
+                        section.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+            
+            sections.forEach(section => {
+                if (!section.hasAttribute('data-animated')) {
+                    intersectionObserver.observe(section);
+                }
+            });
+        }
 
         function setupHeaderScroll() {
             const header = document.getElementById('mainHeader');
@@ -1106,19 +1215,6 @@
                     header.classList.remove('scrolled');
                 }
             });
-        }
-
-        function setupScrollReveal() {
-            const sections = document.querySelectorAll('.section-block');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        gsap.fromTo(entry.target, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" });
-                    }
-                });
-            }, { threshold: 0.1 });
-            sections.forEach(section => observer.observe(section));
         }
 
         async function loadAllData() {
@@ -1240,7 +1336,10 @@
             const element = document.getElementById(`section-${sectionId}`);
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                gsap.fromTo(element, { scale: 0.98, opacity: 0.8 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.2)" });
+                gsap.fromTo(element, 
+                    { scale: 0.96, opacity: 0.8 }, 
+                    { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }
+                );
             }
         }
 
@@ -1248,6 +1347,7 @@
             const main = document.getElementById('mainContent');
             if (!main) return;
             main.innerHTML = '';
+            globalAnimationCounter = 0;
             
             const regularSections = sectionsData.filter(s => s.name !== 'مكان المؤتمر');
             
@@ -1255,7 +1355,6 @@
                 const sectionDiv = document.createElement('div');
                 sectionDiv.className = 'section-block';
                 sectionDiv.id = `section-${section.id}`;
-                sectionDiv.setAttribute('data-aos', 'fade-up');
                 sectionDiv.innerHTML = `
                     <div class="section-title"><h2><i class="${section.icon}"></i> ${escapeHtml(section.name)}</h2></div>
                     <div class="cards-grid" id="grid-${section.id}"><div class="loading"><div class="spinner"></div></div></div>
@@ -1272,7 +1371,10 @@
                         const items = Object.entries(data).map(([id, val]) => ({ id, ...val }));
                         items.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
                         items.forEach(item => { grid.appendChild(createCard(section.id, item)); });
-                        gsap.fromTo(grid.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1)" });
+                        gsap.fromTo(grid.children, 
+                            { opacity: 0, y: 30, scale: 0.95 },
+                            { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.2)", clearProps: "all" }
+                        );
                     } else {
                         grid.innerHTML = '<div class="empty-state">📭 لا يوجد محتوى. قم بإضافة محتوى من لوحة التحكم</div>';
                     }
@@ -1282,12 +1384,15 @@
             const locationSectionDiv = document.createElement('div');
             locationSectionDiv.className = 'section-block';
             locationSectionDiv.id = 'section-location';
-            locationSectionDiv.setAttribute('data-aos', 'fade-up');
             locationSectionDiv.innerHTML = `
                 <div class="section-title"><h2><i class="fas fa-map-marker-alt"></i> مكان المؤتمر</h2></div>
                 <div id="locationContainer" class="loading"><div class="spinner"></div></div>
             `;
             main.appendChild(locationSectionDiv);
+            
+            setTimeout(() => {
+                observeAllSections();
+            }, 300);
         }
 
         function createCard(sectionId, item) {
@@ -1297,7 +1402,6 @@
             let media = '';
             
             if (item.type === 'video') {
-                // Handle video type with YouTube thumbnail
                 const youtubeThumb = getYouTubeThumbnail(item.video);
                 const thumbnailUrl = youtubeThumb || 'https://placehold.co/600x400/1a5a7a/white?text=فيديو';
                 media = `
@@ -1315,12 +1419,14 @@
                 media = `<div class="card-img" style="background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center;"><i class="fas fa-file-alt" style="font-size: 3rem; color: white;"></i></div>`;
             }
             
-            card.innerHTML = `${media}<div class="card-content"><h3 class="card-title">${escapeHtml(item.title || 'بدون عنوان')}</h3><div class="card-desc">${escapeHtml((item.text || '').substring(0, 100))}...</div><div class="card-footer"><span class="card-date"><i class="fas fa-calendar"></i> ${new Date(item.createdAt || Date.now()).toLocaleDateString('ar-EG')}</span><button class="share-btn" onclick="event.stopPropagation();shareContent('${sectionId}','${item.id}')"><i class="fas fa-share-alt"></i></button></div></div>`;
+            const cleanDescription = stripHtml(item.text || '').substring(0, 100);
+            
+            card.innerHTML = `${media}<div class="card-content"><h3 class="card-title">${escapeHtml(item.title || 'بدون عنوان')}</h3><div class="card-desc">${escapeHtml(cleanDescription)}${(item.text && item.text.length > 100) ? '...' : ''}</div><div class="card-footer"><span class="card-date"><i class="fas fa-calendar"></i> ${new Date(item.createdAt || Date.now()).toLocaleDateString('ar-EG')}</span><button class="share-btn" onclick="event.stopPropagation();shareContent('${sectionId}','${item.id}')"><i class="fas fa-share-alt"></i></button></div></div>`;
             card.onclick = () => window.open(`?s=${sectionId}&c=${item.id}`, '_blank');
             return card;
         }
 
-        // Magic Fade Effect for Slider
+        // Magic Fade Effect for Slider with Convex Images
         function animateMagicFadeOut(slideElement, callback) {
             const img = slideElement.querySelector('.slide-img');
             const overlay = slideElement.querySelector('.slide-overlay');
@@ -1423,12 +1529,12 @@
             const desc = document.getElementById('locationDesc')?.value || '';
             
             let mapHtml = '';
-            if (mapUrl && mapUrl.trim() !== '') {
-                mapHtml = `<iframe src="${mapUrl}" allowfullscreen></iframe>`;
+            if (mapUrl && mapUrl.trim() !== '' && mapUrl.includes('embed')) {
+                mapHtml = `<iframe src="${mapUrl}" allowfullscreen loading="lazy"></iframe>`;
             } else if (lat && lng && lat.trim() !== '' && lng.trim() !== '') {
-                mapHtml = `<iframe src="https://www.google.com/maps?q=${lat},${lng}&hl=ar&z=15&output=embed" allowfullscreen></iframe>`;
+                mapHtml = `<iframe src="https://www.google.com/maps?q=${lat},${lng}&hl=ar&z=15&output=embed" allowfullscreen loading="lazy"></iframe>`;
             } else {
-                mapHtml = '<div class="empty-state">🗺️ لم يتم إضافة خريطة بعد. قم بإضافة رابط Embed أو إحداثيات من لوحة التحكم</div>';
+                mapHtml = `<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.6033945867!2d31.18462243125!3d30.0444196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2z2KfZhNmF2YbZitmE2Kkg2KfZhNiz2YrYp9mG2Iwg2KfZhNiz2YrYp9ix!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" allowfullscreen loading="lazy"></iframe>`;
             }
             
             container.innerHTML = `<div class="location-wrapper"><div class="location-info">${address ? `<div class="info-row"><i class="fas fa-location-dot"></i> <strong>العنوان:</strong> ${escapeHtml(address)}</div>` : ''}${desc ? `<div class="info-row"><i class="fas fa-info-circle"></i> ${escapeHtml(desc)}</div>` : ''}${!address && !desc ? '<div class="empty-state">ℹ️ لم يتم إضافة معلومات</div>' : ''}</div><div class="map-container">${mapHtml}</div></div>`;
@@ -1493,7 +1599,6 @@
             });
         }
         
-        // ========== FIXED: Detail Page with YouTube ==========
         async function showDetailPage(sectionId, contentId) { 
             const snap = await firebase.get(firebase.ref(firebase.db, `contents/${sectionId}/${contentId}`)); 
             const item = snap.val(); 
@@ -1507,11 +1612,7 @@
                 media = `<img src="${item.image}" style="width:100%; margin:1rem 0; border-radius:24px;">`; 
             } else if (item.type === 'video') {
                 const embedUrl = getYouTubeEmbedUrl(item.video);
-                if (embedUrl && embedUrl.includes('youtube.com/embed/')) {
-                    media = `<div class="video-container"><iframe src="${embedUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-                } else {
-                    media = `<div class="empty-state">⚠️ رابط الفيديو غير صالح. الرجاء التأكد من الرابط.</div>`;
-                }
+                media = `<div class="video-container"><iframe src="${embedUrl}" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
             }
             
             document.body.innerHTML = `<div style="max-width:900px;margin:2rem auto;background:white;border-radius:28px;padding:2rem;box-shadow:0 20px 40px rgba(0,0,0,0.1)"><a href="/" style="display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:white;padding:10px 24px;border-radius:40px;text-decoration:none;margin-bottom:1.5rem"><i class="fas fa-arrow-right"></i> العودة</a><h1 style="color:var(--primary-dark);margin-bottom:1rem">${escapeHtml(item.title)}</h1>${media}<div>${item.text || ''}</div><button onclick="navigator.clipboard.writeText(window.location.href);alert('تم نسخ الرابط')" style="margin-top:1.5rem;padding:10px 24px;background:var(--primary);color:white;border:none;border-radius:40px;cursor:pointer"><i class="fas fa-share-alt"></i> مشاركة</button></div>`; 
@@ -1546,7 +1647,19 @@
         }
         window.editContent = async (sectionId, id) => { const snap = await firebase.get(firebase.ref(firebase.db, `contents/${sectionId}/${id}`)); const item = snap.val(); if (!item) return; document.getElementById('contentSection').value = sectionId; document.getElementById('contentId').value = id; document.getElementById('contentTitle').value = item.title || ''; document.getElementById('contentType').value = item.type || 'text'; document.getElementById('contentImage').value = item.image || ''; document.getElementById('contentVideo').value = item.video || ''; document.getElementById('isPinned').checked = item.pinned || false; if (editor) editor.setData(item.text || ''); document.getElementById('deleteContentBtn').style.display = 'inline-block'; toggleImageVideoFields(item.type); openModal(); };
         window.deleteContent = async (sectionId, id) => { if (confirm('حذف المحتوى؟')) { await firebase.remove(firebase.ref(firebase.db, `contents/${sectionId}/${id}`)); showToast('تم الحذف'); resetForm(); } };
-        async function saveLocation() { const data = { address: document.getElementById('locationAddress').value, mapUrl: document.getElementById('locationMapUrl').value, lat: document.getElementById('locationLat').value, lng: document.getElementById('locationLng').value, desc: document.getElementById('locationDesc').value, updatedAt: Date.now() }; await firebase.set(firebase.ref(firebase.db, 'location'), data); showToast('تم حفظ بيانات المكان'); renderLocation(); }
+        async function saveLocation() { 
+            const data = { 
+                address: document.getElementById('locationAddress').value, 
+                mapUrl: document.getElementById('locationMapUrl').value, 
+                lat: document.getElementById('locationLat').value, 
+                lng: document.getElementById('locationLng').value, 
+                desc: document.getElementById('locationDesc').value, 
+                updatedAt: Date.now() 
+            }; 
+            await firebase.set(firebase.ref(firebase.db, 'location'), data); 
+            showToast('تم حفظ بيانات المكان'); 
+            renderLocation(); 
+        }
         function resetForm() { document.getElementById('contentId').value = ''; document.getElementById('contentTitle').value = ''; document.getElementById('contentImage').value = ''; document.getElementById('contentVideo').value = ''; document.getElementById('isPinned').checked = false; document.getElementById('deleteContentBtn').style.display = 'none'; if (editor) editor.setData(''); }
         function toggleImageVideoFields(type) { document.getElementById('imageGroup').style.display = (type === 'image' || type === 'mixed') ? 'block' : 'none'; document.getElementById('videoGroup').style.display = (type === 'video') ? 'block' : 'none'; }
         function setupEvents() { 
