@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>الجمعية المصرية لأبحاث السرطان | EACR</title>
+    <meta name="description" content="الجمعية المصرية لأبحاث السرطان - تحت رعاية أ.د. محمد لبيب سالم - أحدث الأبحاث العلمية والمؤتمرات">
+    <meta name="theme-color" content="#0a2b3e">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="https://img.icons8.com/ios-filled/100/0a2b3e/cancer-ribbon.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/ios-filled/100/0a2b3e/cancer-ribbon.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animation Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    
+    <!-- CKEditor -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+    
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+        import { getDatabase, ref, onValue, set, get, update, remove } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
+        import { getStorage } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-storage.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD9O_XS5H6Dyxcobatfiynb3yjPgqMPKPg",
+            authDomain: "newservereg.firebaseapp.com",
+            projectId: "newservereg",
+            storageBucket: "newservereg.firebasestorage.app",
+            messagingSenderId: "654100030822",
+            appId: "1:654100030822:web:326da7f89ca132f83d94a7",
+            measurementId: "G-JCYNXK3G8D"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const storage = getStorage(app);
+        const analytics = getAnalytics(app);
+
+        window.firebase = { app, db: database, storage, analytics, ref, onValue, set, get, update, remove };
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a2b3e;
+            --primary: #1a5a7a;
+            --primary-light: #2c8eb3;
+            --accent: #4aadc6;
+            --gold: #c9a03d;
+            --white: #ffffff;
+            --gray-bg: #f5f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+            --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gray-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Premium Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef3 100%);
+        }
+        
+        .bg-pattern::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(26,90,122,0.03)" stroke-width="1"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>');
+            background-repeat: repeat;
+            background-size: 32px;
+            opacity: 0.6;
+        }
+
+        /* Hero Slider Container */
+        .hero-slider {
+            position: relative;
+            height: 95vh;
+            min-height: 650px;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Header - Merged inside slider */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(10, 43, 62, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+        .header.scrolled .logo-text h1,
+        .header.scrolled .logo-text p,
+        .header.scrolled .nav-link,
+        .header.scrolled .menu-btn {
+            color: white;
+        }
+        .header.scrolled .nav-link::after {
+            background: var(--gold);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.3px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1100;
+            transition: 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 80px 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu.open { right: 0; }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 12px 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1050;
+            display: none;
+        }
+
+        .overlay.active { display: block; }
+
+        /* Slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1;
+            transition: visibility 0s linear 0.8s;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+            transition: visibility 0s linear 0s;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.65);
+            border-radius: 0 0 60px 60px;
+            transform: scale(1.02);
+            transition: transform 8s ease;
+        }
+        
+        .slide.active .slide-img {
+            transform: scale(1);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 30%;
+            right: 10%;
+            left: 10%;
+            text-align: center;
+            color: white;
+            z-index: 3;
+        }
+
+        .slide-overlay h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-overlay p {
+            font-size: 1.2rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            z-index: 20;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev { left: 30px; }
+        .slider-btn.next { right: 30px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 30px;
+            background: var(--gold);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Section Styles */
+        .section-block {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .section-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+        
+        /* Video thumbnail overlay */
+        .video-thumb {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            transition: var(--transition);
+            z-index: 2;
+        }
+        
+        .card:hover .video-play-icon {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--primary);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #edf2f7;
+            padding-top: 1rem;
+        }
+
+        .card-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .share-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .share-btn:hover {
+            transform: rotate(360deg) scale(1.1);
+            color: var(--gold);
+        }
+
+        /* Location Section Premium */
+        .location-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: var(--white);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .location-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .location-info {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--white), #f8fafc);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .info-row:hover {
+            transform: translateX(-5px);
+            color: var(--primary);
+        }
+
+        .info-row i {
+            width: 32px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold));
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-section .social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer-section .social a {
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-section .social a:hover {
+            transform: translateY(-3px);
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Admin FAB */
+        .admin-fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 28px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .admin-fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            background: var(--primary-dark);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-container {
+            background: var(--white);
+            width: 90%;
+            max-width: 1000px;
+            max-height: 85vh;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Forms */
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,90,122,0.1);
+        }
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-danger { background: #dc2626; color: white; }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+        }
+        .section-manager { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .section-tag {
+            background: #e2e8f0;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .section-tag.active { background: var(--primary); color: white; }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            z-index: 3000;
+            transition: 0.3s;
+            opacity: 0;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .loading { text-align: center; padding: 2rem; }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
+
+        /* Video container for detail page */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 24px;
+            margin: 1rem 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .menu-btn { display: block; }
+            .hero-slider { height: 70vh; min-height: 500px; }
+            .slide-overlay h2 { font-size: 1.5rem; }
+            .slide-overlay p { font-size: 0.9rem; }
+            .main-content { padding: 2rem 1rem; }
+            .section-title h2 { font-size: 1.5rem; }
+            .location-wrapper { grid-template-columns: 1fr; }
+            .slide-img { border-radius: 0 0 30px 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <!-- Hero Slider Container -->
+    <div class="hero-slider" id="heroSlider">
+        <div class="slider-container" id="sliderContainer"></div>
+        
+        <!-- Header merged inside slider -->
+        <div class="header" id="mainHeader">
+            <div class="logo">
+                <img id="logoImage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgX9rhgPtuooaGs_nb76bjyyvT8xkUUuvkwbxG3YjZorCEXP1suduZp7b9Q3pv4qbaa3NwL5vnjVYRYxHGF7im6ABCwP-IL0wAHkyVTHBB2A0xoCMSDsNRDpKjmcmNnTw2DT8d7FQ0zvzXNr0XmOaX95M8uvmeKWGrNVtVvP6Z-0fjIxKIlDueLHkJrNB5g/s1150/1021.jpg" class="logo-img">
+                <div class="logo-text">
+                    <h1 id="siteTitle">الجمعية المصرية لأبحاث السرطان</h1>
+                    <p id="siteSubtitle">تحت رعاية أ.د. محمد لبيب سالم</p>
+                </div>
+            </div>
+            <div class="nav-menu" id="navMenu"></div>
+            <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        
+        <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-right"></i></button>
+        <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div id="mobileNavMenu"></div>
+        <hr style="margin: 1rem 0;">
+        <div class="mobile-nav-link" id="adminMobileBtn"><i class="fas fa-cog"></i> لوحة التحكم</div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>عن الجمعية</h4>
+                <p>الجمعية المصرية لأبحاث السرطان هي أكبر هيئة علمية متخصصة في مجال الأورام والبحث العلمي.</p>
+                <div class="social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <p><a href="#" style="color: white; text-decoration: none;">عن الجمعية</a></p>
+                <p><a href="#" style="color: white; text-decoration: none;">الأبحاث</a></p>
+                <p><a href="#" style="color: white; text-decoration: none;">المؤتمرات</a></p>
+                <p><a href="#" style="color: white; text-decoration: none;">التسجيل</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>اتصل بنا</h4>
+                <p><i class="fas fa-phone"></i> <span id="footerPhone">+20 123 456 789</span></p>
+                <p><i class="fas fa-envelope"></i> <span id="footerEmail">info@eacr.org</span></p>
+                <p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">القاهرة، مصر</span></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="copyright">© 2025 الجمعية المصرية لأبحاث السرطان</p>
+        </div>
+    </footer>
+
+    <!-- Admin FAB -->
+    <div class="admin-fab" id="adminFab">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> لوحة التحكم</h3>
+                <button id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs" id="adminTabs">
+                    <div class="tab active" data-tab="settings">الإعدادات</div>
+                    <div class="tab" data-tab="sections">الأقسام</div>
+                    <div class="tab" data-tab="slider">السلايدر</div>
+                    <div class="tab" data-tab="content">المحتوى</div>
+                    <div class="tab" data-tab="location">مكان المؤتمر</div>
+                </div>
+
+                <div id="settingsTab" class="tab-content active">
+                    <div class="form-group"><label class="form-label">رابط اللوجو</label><input type="text" id="settingsLogo" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">عنوان الموقع</label><input type="text" id="settingsTitle" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">النص السفلي</label><input type="text" id="settingsSubtitle" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">رقم الهاتف</label><input type="text" id="settingsPhone" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input type="email" id="settingsEmail" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">عنوان المؤتمر</label><input type="text" id="settingsAddress" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">حقوق النشر</label><input type="text" id="settingsCopyright" class="form-input"></div>
+                    <button class="btn btn-primary" id="saveSettingsBtn">حفظ الإعدادات</button>
+                </div>
+
+                <div id="sectionsTab" class="tab-content">
+                    <div class="form-group"><label class="form-label">اسم القسم</label><input type="text" id="newSectionName" class="form-input" placeholder="مثال: أخبار"></div>
+                    <div class="form-group"><label class="form-label">أيقونة القسم</label><input type="text" id="newSectionIcon" class="form-input" placeholder="fas fa-newspaper"></div>
+                    <button class="btn btn-primary" id="addSectionBtn">+ إضافة قسم</button>
+                    <h4 style="margin: 1rem 0">الأقسام الحالية</h4>
+                    <div id="sectionsList"></div>
+                </div>
+
+                <div id="sliderTab" class="tab-content">
+                    <div class="form-group"><label class="form-label">رابط الصورة</label><input type="text" id="slideImage" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">العنوان</label><input type="text" id="slideTitle" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">النص</label><input type="text" id="slideText" class="form-input"></div>
+                    <button class="btn btn-primary" id="addSlideBtn">+ إضافة شريحة</button>
+                    <h4 style="margin: 1rem 0">الصور الحالية</h4>
+                    <div id="sliderList"></div>
+                </div>
+
+                <div id="contentTab" class="tab-content">
+                    <div class="section-manager" id="sectionManager"></div>
+                    <form id="contentForm">
+                        <input type="hidden" id="contentId">
+                        <input type="hidden" id="contentSection">
+                        <div class="form-group"><label><input type="checkbox" id="isPinned"> تثبيت</label></div>
+                        <div class="form-group"><label class="form-label">العنوان</label><input type="text" id="contentTitle" class="form-input"></div>
+                        <div class="form-group"><label class="form-label">النوع</label><select id="contentType" class="form-select"><option value="text">نص</option><option value="image">صورة</option><option value="video">فيديو</option><option value="mixed">نص + صورة</option></select></div>
+                        <div id="imageGroup" class="form-group" style="display:none"><label class="form-label">رابط الصورة</label><input type="text" id="contentImage" class="form-input"></div>
+                        <div id="videoGroup" class="form-group" style="display:none"><label class="form-label">رابط الفيديو (YouTube)</label><input type="text" id="contentVideo" class="form-input" placeholder="https://www.youtube.com/watch?v=..."></div>
+                        <div class="form-group"><label class="form-label">المحتوى</label><textarea id="contentText" class="form-textarea" rows="5"></textarea></div>
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                        <button type="button" id="deleteContentBtn" class="btn btn-danger" style="display:none">حذف</button>
+                    </form>
+                    <div id="contentList" style="margin-top: 1rem;"></div>
+                </div>
+
+                <div id="locationTab" class="tab-content">
+                    <div class="form-group"><label class="form-label">عنوان المكان</label><input type="text" id="locationAddress" class="form-input"></div>
+                    <div class="form-group"><label class="form-label">رابط الخريطة (Embed)</label><input type="text" id="locationMapUrl" class="form-input" placeholder="مثال: https://www.google.com/maps/embed?pb=..."></div>
+                    <div class="form-group"><label class="form-label">خط العرض</label><input type="text" id="locationLat" class="form-input" placeholder="مثال: 30.0444"></div>
+                    <div class="form-group"><label class="form-label">خط الطول</label><input type="text" id="locationLng" class="form-input" placeholder="مثال: 31.2357"></div>
+                    <div class="form-group"><label class="form-label">وصف إضافي</label><textarea id="locationDesc" class="form-textarea" rows="3"></textarea></div>
+                    <button class="btn btn-primary" id="saveLocationBtn">حفظ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let editor;
+        let currentSlide = 0;
+        let slideInterval;
+        let sectionsData = [];
+        let slidesData = [];
+        let isAnimating = false;
+
+        // ========== FIXED: YouTube URL Converter ==========
+        function getYouTubeEmbedUrl(url) {
+            if (!url) return null;
+            
+            // Extract video ID from various YouTube URL formats
+            let videoId = null;
+            
+            // Pattern 1: youtube.com/watch?v=VIDEO_ID
+            let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([^&\n?#]+)/);
+            if (match && match[1]) {
+                videoId = match[1];
+            }
+            
+            // Pattern 2: youtube.com/watch?params&v=VIDEO_ID
+            if (!videoId) {
+                match = url.match(/[?&]v=([^&]+)/);
+                if (match && match[1]) videoId = match[1];
+            }
+            
+            if (videoId) {
+                // Clean video ID (remove any extra parameters)
+                videoId = videoId.split('?')[0].split('&')[0];
+                return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&enablejsapi=1`;
+            }
+            
+            // If already an embed URL, return as is
+            if (url.includes('youtube.com/embed/')) {
+                return url.includes('?') ? url + '&autoplay=1' : url + '?autoplay=1';
+            }
+            
+            return url;
+        }
+        
+        // Get YouTube thumbnail
+        function getYouTubeThumbnail(url) {
+            if (!url) return null;
+            let videoId = null;
+            
+            let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([^&\n?#]+)/);
+            if (match && match[1]) {
+                videoId = match[1];
+            }
+            if (!videoId) {
+                match = url.match(/[?&]v=([^&]+)/);
+                if (match && match[1]) videoId = match[1];
+            }
+            
+            if (videoId) {
+                videoId = videoId.split('?')[0].split('&')[0];
+                return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+            }
+            return null;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const contentId = params.get('c');
+            const sectionId = params.get('s');
+            
+            if (contentId && sectionId) {
+                await showDetailPage(sectionId, contentId);
+                return;
+            }
+            
+            try {
+                editor = await ClassicEditor.create(document.querySelector('#contentText'), {
+                    language: 'ar',
+                    toolbar: ['heading', 'bold', 'italic', 'link', 'undo', 'redo']
+                });
+            } catch(e) { console.error(e); }
+            
+            AOS.init({ duration: 800, once: false, mirror: true, offset: 100 });
+            gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            
+            await loadAllData();
+            setupEvents();
+            startSlider();
+            setupScrollReveal();
+            setupHeaderScroll();
+        });
+
+        function setupHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        function setupScrollReveal() {
+            const sections = document.querySelectorAll('.section-block');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        gsap.fromTo(entry.target, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" });
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => observer.observe(section));
+        }
+
+        async function loadAllData() {
+            await loadSettings();
+            await loadSections();
+            await loadSlides();
+            await loadLocation();
+        }
+
+        async function loadSettings() {
+            const ref = firebase.ref(firebase.db, 'settings');
+            firebase.onValue(ref, (snap) => {
+                const data = snap.val();
+                if (data) {
+                    if (data.logo) document.getElementById('logoImage').src = data.logo;
+                    if (data.siteTitle) document.getElementById('siteTitle').textContent = data.siteTitle;
+                    if (data.siteSubtitle) document.getElementById('siteSubtitle').textContent = data.siteSubtitle;
+                    if (data.phone) document.getElementById('footerPhone').textContent = data.phone;
+                    if (data.email) document.getElementById('footerEmail').textContent = data.email;
+                    if (data.address) document.getElementById('footerAddress').textContent = data.address;
+                    if (data.copyright) document.getElementById('copyright').textContent = data.copyright;
+                    
+                    document.getElementById('settingsLogo').value = data.logo || '';
+                    document.getElementById('settingsTitle').value = data.siteTitle || '';
+                    document.getElementById('settingsSubtitle').value = data.siteSubtitle || '';
+                    document.getElementById('settingsPhone').value = data.phone || '';
+                    document.getElementById('settingsEmail').value = data.email || '';
+                    document.getElementById('settingsAddress').value = data.address || '';
+                    document.getElementById('settingsCopyright').value = data.copyright || '';
+                }
+            });
+        }
+
+        async function loadSections() {
+            const ref = firebase.ref(firebase.db, 'sections');
+            firebase.onValue(ref, async (snap) => {
+                let data = snap.val();
+                if (!data || Object.keys(data).length === 0) {
+                    const defaults = [
+                        { name: 'الرئيسية', icon: 'fas fa-home', order: 0 },
+                        { name: 'أخبار', icon: 'fas fa-newspaper', order: 1 },
+                        { name: 'الفعاليات', icon: 'fas fa-calendar-alt', order: 2 },
+                        { name: 'المتحدثون', icon: 'fas fa-users', order: 3 },
+                        { name: 'الفيديوهات', icon: 'fas fa-video', order: 4 },
+                        { name: 'مكان المؤتمر', icon: 'fas fa-map-marker-alt', order: 5 }
+                    ];
+                    for (let i = 0; i < defaults.length; i++) {
+                        await firebase.set(firebase.ref(firebase.db, `sections/${i}`), defaults[i]);
+                    }
+                    data = defaults;
+                }
+                sectionsData = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+                sectionsData.sort((a, b) => (a.order || 0) - (b.order || 0));
+                renderNavigation();
+                renderSectionsList();
+                renderSectionManager();
+                renderAllSections();
+            });
+        }
+
+        async function loadSlides() {
+            const ref = firebase.ref(firebase.db, 'slides');
+            firebase.onValue(ref, (snap) => {
+                const data = snap.val();
+                if (data) {
+                    slidesData = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+                    slidesData.sort((a, b) => (a.order || 0) - (b.order || 0));
+                } else {
+                    slidesData = [
+                        { image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200', title: 'المؤتمر المصري لأبحاث السرطان', text: 'نسعى معاً لمستقبل أفضل' },
+                        { image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200', title: 'بمشاركة نخبة من العلماء', text: 'أكثر من 100 متحدث عالمي' }
+                    ];
+                }
+                renderSlider();
+                renderSliderList();
+            });
+        }
+
+        async function loadLocation() {
+            const ref = firebase.ref(firebase.db, 'location');
+            firebase.onValue(ref, (snap) => {
+                const data = snap.val();
+                if (data) {
+                    document.getElementById('locationAddress').value = data.address || '';
+                    document.getElementById('locationMapUrl').value = data.mapUrl || '';
+                    document.getElementById('locationLat').value = data.lat || '';
+                    document.getElementById('locationLng').value = data.lng || '';
+                    document.getElementById('locationDesc').value = data.desc || '';
+                }
+                renderLocation();
+            });
+        }
+
+        function renderNavigation() {
+            const navMenu = document.getElementById('navMenu');
+            const mobileNav = document.getElementById('mobileNavMenu');
+            if (!navMenu) return;
+            navMenu.innerHTML = '';
+            mobileNav.innerHTML = '';
+            sectionsData.forEach(section => {
+                const link = document.createElement('a');
+                link.href = '#';
+                link.className = 'nav-link';
+                link.setAttribute('data-section', section.id);
+                link.innerHTML = `<i class="${section.icon}"></i> ${escapeHtml(section.name)}`;
+                link.onclick = (e) => { e.preventDefault(); scrollToSection(section.id); };
+                navMenu.appendChild(link);
+                
+                const mobileLink = document.createElement('a');
+                mobileLink.href = '#';
+                mobileLink.className = 'mobile-nav-link';
+                mobileLink.innerHTML = `<i class="${section.icon}"></i> ${escapeHtml(section.name)}`;
+                mobileLink.onclick = (e) => { e.preventDefault(); scrollToSection(section.id); closeMobileMenu(); };
+                mobileNav.appendChild(mobileLink);
+            });
+        }
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(`section-${sectionId}`);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                gsap.fromTo(element, { scale: 0.98, opacity: 0.8 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.2)" });
+            }
+        }
+
+        function renderAllSections() {
+            const main = document.getElementById('mainContent');
+            if (!main) return;
+            main.innerHTML = '';
+            
+            const regularSections = sectionsData.filter(s => s.name !== 'مكان المؤتمر');
+            
+            regularSections.forEach((section) => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section-block';
+                sectionDiv.id = `section-${section.id}`;
+                sectionDiv.setAttribute('data-aos', 'fade-up');
+                sectionDiv.innerHTML = `
+                    <div class="section-title"><h2><i class="${section.icon}"></i> ${escapeHtml(section.name)}</h2></div>
+                    <div class="cards-grid" id="grid-${section.id}"><div class="loading"><div class="spinner"></div></div></div>
+                `;
+                main.appendChild(sectionDiv);
+                
+                const contentRef = firebase.ref(firebase.db, `contents/${section.id}`);
+                firebase.onValue(contentRef, (snap) => {
+                    const data = snap.val();
+                    const grid = document.getElementById(`grid-${section.id}`);
+                    if (!grid) return;
+                    grid.innerHTML = '';
+                    if (data && Object.keys(data).length > 0) {
+                        const items = Object.entries(data).map(([id, val]) => ({ id, ...val }));
+                        items.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+                        items.forEach(item => { grid.appendChild(createCard(section.id, item)); });
+                        gsap.fromTo(grid.children, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "back.out(1)" });
+                    } else {
+                        grid.innerHTML = '<div class="empty-state">📭 لا يوجد محتوى. قم بإضافة محتوى من لوحة التحكم</div>';
+                    }
+                });
+            });
+            
+            const locationSectionDiv = document.createElement('div');
+            locationSectionDiv.className = 'section-block';
+            locationSectionDiv.id = 'section-location';
+            locationSectionDiv.setAttribute('data-aos', 'fade-up');
+            locationSectionDiv.innerHTML = `
+                <div class="section-title"><h2><i class="fas fa-map-marker-alt"></i> مكان المؤتمر</h2></div>
+                <div id="locationContainer" class="loading"><div class="spinner"></div></div>
+            `;
+            main.appendChild(locationSectionDiv);
+        }
+
+        function createCard(sectionId, item) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            let media = '';
+            
+            if (item.type === 'video') {
+                // Handle video type with YouTube thumbnail
+                const youtubeThumb = getYouTubeThumbnail(item.video);
+                const thumbnailUrl = youtubeThumb || 'https://placehold.co/600x400/1a5a7a/white?text=فيديو';
+                media = `
+                    <div class="video-thumb" style="position: relative;">
+                        <img src="${thumbnailUrl}" class="card-img" onerror="this.src='https://placehold.co/600x400/1a5a7a/white?text=فيديو'">
+                        <div class="video-play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                `;
+            } else if (item.type === 'image' || item.type === 'mixed') {
+                const imageUrl = item.image || 'https://placehold.co/600x400/e2e8f0/64748b?text=صورة';
+                media = `<img src="${imageUrl}" class="card-img" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=خطأ'">`;
+            } else {
+                media = `<div class="card-img" style="background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center;"><i class="fas fa-file-alt" style="font-size: 3rem; color: white;"></i></div>`;
+            }
+            
+            card.innerHTML = `${media}<div class="card-content"><h3 class="card-title">${escapeHtml(item.title || 'بدون عنوان')}</h3><div class="card-desc">${escapeHtml((item.text || '').substring(0, 100))}...</div><div class="card-footer"><span class="card-date"><i class="fas fa-calendar"></i> ${new Date(item.createdAt || Date.now()).toLocaleDateString('ar-EG')}</span><button class="share-btn" onclick="event.stopPropagation();shareContent('${sectionId}','${item.id}')"><i class="fas fa-share-alt"></i></button></div></div>`;
+            card.onclick = () => window.open(`?s=${sectionId}&c=${item.id}`, '_blank');
+            return card;
+        }
+
+        // Magic Fade Effect for Slider
+        function animateMagicFadeOut(slideElement, callback) {
+            const img = slideElement.querySelector('.slide-img');
+            const overlay = slideElement.querySelector('.slide-overlay');
+            
+            gsap.to(img, {
+                scale: 1.1,
+                filter: "blur(8px) brightness(0.5)",
+                duration: 0.6,
+                ease: "power2.in"
+            });
+            
+            gsap.to(overlay, {
+                opacity: 0,
+                y: -30,
+                duration: 0.4,
+                ease: "power2.in",
+                onComplete: callback
+            });
+        }
+        
+        function animateMagicFadeIn(slideElement) {
+            const img = slideElement.querySelector('.slide-img');
+            const overlay = slideElement.querySelector('.slide-overlay');
+            
+            gsap.set(img, { scale: 1.15, filter: "blur(10px) brightness(0.7)" });
+            gsap.set(overlay, { opacity: 0, y: 30 });
+            
+            gsap.to(img, {
+                scale: 1,
+                filter: "blur(0px) brightness(0.65)",
+                duration: 1.2,
+                ease: "expo.out"
+            });
+            
+            gsap.to(overlay, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 0.3,
+                ease: "back.out(1.2)"
+            });
+            
+            createMagicParticles(slideElement);
+        }
+        
+        function createMagicParticles(slideElement) {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 8 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = `rgba(255,255,255,${Math.random() * 0.6 + 0.2})`;
+                particle.style.borderRadius = '50%';
+                particle.style.bottom = '20%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '10';
+                slideElement.appendChild(particle);
+                
+                gsap.to(particle, {
+                    y: -300 + Math.random() * 200,
+                    x: (Math.random() - 0.5) * 250,
+                    opacity: 0,
+                    scale: 0,
+                    duration: 1.2 + Math.random(),
+                    ease: "power1.out",
+                    onComplete: () => particle.remove()
+                });
+            }
+        }
+
+        function renderSlider() {
+            const container = document.getElementById('sliderContainer');
+            const dotsContainer = document.getElementById('sliderDots');
+            if (!container || !slidesData.length) return;
+            container.innerHTML = '';
+            dotsContainer.innerHTML = '';
+            slidesData.forEach((slide, idx) => {
+                const slideDiv = document.createElement('div');
+                slideDiv.className = `slide ${idx === 0 ? 'active' : ''}`;
+                slideDiv.innerHTML = `<img src="${slide.image}" class="slide-img" alt="${escapeHtml(slide.title || '')}"><div class="slide-overlay"><h2>${escapeHtml(slide.title || '')}</h2><p>${escapeHtml(slide.text || '')}</p></div>`;
+                container.appendChild(slideDiv);
+                const dot = document.createElement('div');
+                dot.className = `dot ${idx === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(idx);
+                dotsContainer.appendChild(dot);
+            });
+            
+            const firstActive = document.querySelector('.slide.active');
+            if (firstActive) animateMagicFadeIn(firstActive);
+        }
+
+        function renderLocation() {
+            const container = document.getElementById('locationContainer');
+            if (!container) return;
+            const address = document.getElementById('locationAddress')?.value || '';
+            const mapUrl = document.getElementById('locationMapUrl')?.value || '';
+            const lat = document.getElementById('locationLat')?.value || '';
+            const lng = document.getElementById('locationLng')?.value || '';
+            const desc = document.getElementById('locationDesc')?.value || '';
+            
+            let mapHtml = '';
+            if (mapUrl && mapUrl.trim() !== '') {
+                mapHtml = `<iframe src="${mapUrl}" allowfullscreen></iframe>`;
+            } else if (lat && lng && lat.trim() !== '' && lng.trim() !== '') {
+                mapHtml = `<iframe src="https://www.google.com/maps?q=${lat},${lng}&hl=ar&z=15&output=embed" allowfullscreen></iframe>`;
+            } else {
+                mapHtml = '<div class="empty-state">🗺️ لم يتم إضافة خريطة بعد. قم بإضافة رابط Embed أو إحداثيات من لوحة التحكم</div>';
+            }
+            
+            container.innerHTML = `<div class="location-wrapper"><div class="location-info">${address ? `<div class="info-row"><i class="fas fa-location-dot"></i> <strong>العنوان:</strong> ${escapeHtml(address)}</div>` : ''}${desc ? `<div class="info-row"><i class="fas fa-info-circle"></i> ${escapeHtml(desc)}</div>` : ''}${!address && !desc ? '<div class="empty-state">ℹ️ لم يتم إضافة معلومات</div>' : ''}</div><div class="map-container">${mapHtml}</div></div>`;
+        }
+
+        function startSlider() { 
+            if (slideInterval) clearInterval(slideInterval); 
+            slideInterval = setInterval(() => { 
+                const slides = document.querySelectorAll('.slide'); 
+                if (slides.length > 1 && !isAnimating) changeSlide(1); 
+            }, 7000); 
+        }
+        
+        function changeSlide(direction) { 
+            if (isAnimating) return;
+            
+            const slides = document.querySelectorAll('.slide'); 
+            const dots = document.querySelectorAll('.dot'); 
+            if (slides.length === 0) return; 
+            
+            isAnimating = true;
+            const oldSlide = slides[currentSlide];
+            const newIndex = (currentSlide + direction + slides.length) % slides.length;
+            
+            animateMagicFadeOut(oldSlide, () => {
+                oldSlide.classList.remove('active');
+                if (dots[currentSlide]) dots[currentSlide].classList.remove('active');
+                
+                currentSlide = newIndex;
+                const newSlide = slides[currentSlide];
+                newSlide.classList.add('active');
+                if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+                
+                animateMagicFadeIn(newSlide);
+                
+                setTimeout(() => { isAnimating = false; }, 1000);
+            });
+        }
+        
+        function goToSlide(index) { 
+            if (isAnimating || index === currentSlide) return;
+            
+            const slides = document.querySelectorAll('.slide'); 
+            const dots = document.querySelectorAll('.dot'); 
+            if (slides.length === 0) return;
+            
+            isAnimating = true;
+            const oldSlide = slides[currentSlide];
+            
+            animateMagicFadeOut(oldSlide, () => {
+                oldSlide.classList.remove('active');
+                if (dots[currentSlide]) dots[currentSlide].classList.remove('active');
+                
+                currentSlide = index;
+                const newSlide = slides[currentSlide];
+                newSlide.classList.add('active');
+                if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+                
+                animateMagicFadeIn(newSlide);
+                
+                setTimeout(() => { isAnimating = false; }, 1000);
+            });
+        }
+        
+        // ========== FIXED: Detail Page with YouTube ==========
+        async function showDetailPage(sectionId, contentId) { 
+            const snap = await firebase.get(firebase.ref(firebase.db, `contents/${sectionId}/${contentId}`)); 
+            const item = snap.val(); 
+            if (!item) { 
+                document.body.innerHTML = '<div style="padding:50px;text-align:center"><h2>المحتوى غير موجود</h2><a href="/">العودة</a></div>'; 
+                return; 
+            } 
+            
+            let media = ''; 
+            if (item.type === 'image' || item.type === 'mixed') {
+                media = `<img src="${item.image}" style="width:100%; margin:1rem 0; border-radius:24px;">`; 
+            } else if (item.type === 'video') {
+                const embedUrl = getYouTubeEmbedUrl(item.video);
+                if (embedUrl && embedUrl.includes('youtube.com/embed/')) {
+                    media = `<div class="video-container"><iframe src="${embedUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+                } else {
+                    media = `<div class="empty-state">⚠️ رابط الفيديو غير صالح. الرجاء التأكد من الرابط.</div>`;
+                }
+            }
+            
+            document.body.innerHTML = `<div style="max-width:900px;margin:2rem auto;background:white;border-radius:28px;padding:2rem;box-shadow:0 20px 40px rgba(0,0,0,0.1)"><a href="/" style="display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:white;padding:10px 24px;border-radius:40px;text-decoration:none;margin-bottom:1.5rem"><i class="fas fa-arrow-right"></i> العودة</a><h1 style="color:var(--primary-dark);margin-bottom:1rem">${escapeHtml(item.title)}</h1>${media}<div>${item.text || ''}</div><button onclick="navigator.clipboard.writeText(window.location.href);alert('تم نسخ الرابط')" style="margin-top:1.5rem;padding:10px 24px;background:var(--primary);color:white;border:none;border-radius:40px;cursor:pointer"><i class="fas fa-share-alt"></i> مشاركة</button></div>`; 
+        }
+        
+        function shareContent(sectionId, id) { const url = `${window.location.origin}${window.location.pathname}?s=${sectionId}&c=${id}`; navigator.clipboard.writeText(url); showToast('تم نسخ الرابط'); }
+        function renderSectionsList() { const container = document.getElementById('sectionsList'); if (!container) return; container.innerHTML = ''; sectionsData.forEach(s => { const div = document.createElement('div'); div.className = 'list-item'; div.innerHTML = `<div><i class="${s.icon}"></i> <strong>${escapeHtml(s.name)}</strong></div><button class="btn btn-danger" onclick="deleteSection('${s.id}')">حذف</button>`; container.appendChild(div); }); }
+        function renderSectionManager() { const container = document.getElementById('sectionManager'); if (!container) return; container.innerHTML = ''; sectionsData.forEach(s => { const tag = document.createElement('div'); tag.className = 'section-tag'; tag.textContent = s.name; tag.onclick = () => { document.querySelectorAll('.section-tag').forEach(t => t.classList.remove('active')); tag.classList.add('active'); document.getElementById('contentSection').value = s.id; loadContentList(s.id); }; container.appendChild(tag); }); if (sectionsData[0]) document.querySelector('.section-tag')?.click(); }
+        function renderSliderList() { const container = document.getElementById('sliderList'); if (!container) return; container.innerHTML = ''; if (slidesData.length) { slidesData.forEach(slide => { const div = document.createElement('div'); div.className = 'list-item'; div.innerHTML = `<div><img src="${slide.image}" style="width:50px;height:50px;object-fit:cover;border-radius:12px"> <strong>${escapeHtml(slide.title || 'بدون عنوان')}</strong></div><button class="btn btn-danger" onclick="deleteSlide('${slide.id}')">حذف</button>`; container.appendChild(div); }); } else { container.innerHTML = '<div class="empty-state">لا توجد صور</div>'; } }
+        async function loadContentList(sectionId) { const ref = firebase.ref(firebase.db, `contents/${sectionId}`); firebase.onValue(ref, (snap) => { const data = snap.val(); const container = document.getElementById('contentList'); if (!container) return; container.innerHTML = ''; if (data && Object.keys(data).length > 0) { Object.entries(data).map(([id, val]) => ({ id, ...val })).forEach(item => { const div = document.createElement('div'); div.className = 'list-item'; div.innerHTML = `<div><strong>${escapeHtml(item.title)}</strong></div><div><button class="btn btn-primary" onclick="editContent('${sectionId}','${item.id}')">تعديل</button> <button class="btn btn-danger" onclick="deleteContent('${sectionId}','${item.id}')">حذف</button></div>`; container.appendChild(div); }); } }); }
+        async function saveSettings() { const data = { logo: document.getElementById('settingsLogo').value, siteTitle: document.getElementById('settingsTitle').value, siteSubtitle: document.getElementById('settingsSubtitle').value, phone: document.getElementById('settingsPhone').value, email: document.getElementById('settingsEmail').value, address: document.getElementById('settingsAddress').value, copyright: document.getElementById('settingsCopyright').value, updatedAt: Date.now() }; await firebase.set(firebase.ref(firebase.db, 'settings'), data); showToast('تم حفظ الإعدادات'); location.reload(); }
+        async function addSection() { const name = document.getElementById('newSectionName').value.trim(); const icon = document.getElementById('newSectionIcon').value.trim() || 'fas fa-folder'; if (!name) { showToast('أدخل اسم القسم'); return; } const snap = await firebase.get(firebase.ref(firebase.db, 'sections')); const count = snap.exists() ? Object.keys(snap.val()).length : 0; await firebase.set(firebase.ref(firebase.db, `sections/${count}`), { name, icon, order: count }); document.getElementById('newSectionName').value = ''; document.getElementById('newSectionIcon').value = ''; showToast('تم إضافة القسم'); }
+        window.deleteSection = async (id) => { if (confirm('حذف القسم وجميع محتوياته؟')) { await firebase.remove(firebase.ref(firebase.db, `sections/${id}`)); await firebase.remove(firebase.ref(firebase.db, `contents/${id}`)); showToast('تم الحذف'); } };
+        async function addSlide() { const image = document.getElementById('slideImage').value.trim(); const title = document.getElementById('slideTitle').value.trim(); const text = document.getElementById('slideText').value.trim(); if (!image) { showToast('أدخل رابط الصورة'); return; } await firebase.set(firebase.ref(firebase.db, `slides/${Date.now()}`), { image, title, text, order: Date.now() }); document.getElementById('slideImage').value = ''; document.getElementById('slideTitle').value = ''; document.getElementById('slideText').value = ''; showToast('تم إضافة الشريحة'); }
+        window.deleteSlide = async (id) => { if (confirm('حذف الشريحة؟')) { await firebase.remove(firebase.ref(firebase.db, `slides/${id}`)); showToast('تم الحذف'); } };
+        async function saveContent() { 
+            const sectionId = document.getElementById('contentSection').value; 
+            const contentId = document.getElementById('contentId').value || Date.now().toString(); 
+            const data = { 
+                title: document.getElementById('contentTitle').value, 
+                type: document.getElementById('contentType').value, 
+                image: document.getElementById('contentImage').value, 
+                video: document.getElementById('contentVideo').value, 
+                text: editor ? editor.getData() : document.getElementById('contentText').value, 
+                pinned: document.getElementById('isPinned').checked, 
+                updatedAt: Date.now() 
+            }; 
+            if (!document.getElementById('contentId').value) data.createdAt = Date.now(); 
+            await firebase.set(firebase.ref(firebase.db, `contents/${sectionId}/${contentId}`), data); 
+            showToast('تم الحفظ'); 
+            resetForm(); 
+        }
+        window.editContent = async (sectionId, id) => { const snap = await firebase.get(firebase.ref(firebase.db, `contents/${sectionId}/${id}`)); const item = snap.val(); if (!item) return; document.getElementById('contentSection').value = sectionId; document.getElementById('contentId').value = id; document.getElementById('contentTitle').value = item.title || ''; document.getElementById('contentType').value = item.type || 'text'; document.getElementById('contentImage').value = item.image || ''; document.getElementById('contentVideo').value = item.video || ''; document.getElementById('isPinned').checked = item.pinned || false; if (editor) editor.setData(item.text || ''); document.getElementById('deleteContentBtn').style.display = 'inline-block'; toggleImageVideoFields(item.type); openModal(); };
+        window.deleteContent = async (sectionId, id) => { if (confirm('حذف المحتوى؟')) { await firebase.remove(firebase.ref(firebase.db, `contents/${sectionId}/${id}`)); showToast('تم الحذف'); resetForm(); } };
+        async function saveLocation() { const data = { address: document.getElementById('locationAddress').value, mapUrl: document.getElementById('locationMapUrl').value, lat: document.getElementById('locationLat').value, lng: document.getElementById('locationLng').value, desc: document.getElementById('locationDesc').value, updatedAt: Date.now() }; await firebase.set(firebase.ref(firebase.db, 'location'), data); showToast('تم حفظ بيانات المكان'); renderLocation(); }
+        function resetForm() { document.getElementById('contentId').value = ''; document.getElementById('contentTitle').value = ''; document.getElementById('contentImage').value = ''; document.getElementById('contentVideo').value = ''; document.getElementById('isPinned').checked = false; document.getElementById('deleteContentBtn').style.display = 'none'; if (editor) editor.setData(''); }
+        function toggleImageVideoFields(type) { document.getElementById('imageGroup').style.display = (type === 'image' || type === 'mixed') ? 'block' : 'none'; document.getElementById('videoGroup').style.display = (type === 'video') ? 'block' : 'none'; }
+        function setupEvents() { 
+            document.getElementById('menuBtn').onclick = () => toggleMobileMenu(); 
+            document.getElementById('overlay').onclick = () => { closeMobileMenu(); closeModal(); }; 
+            document.getElementById('adminFab').onclick = () => openModal(); 
+            document.getElementById('adminMobileBtn').onclick = () => { openModal(); closeMobileMenu(); }; 
+            document.getElementById('closeModalBtn').onclick = () => closeModal(); 
+            document.getElementById('saveSettingsBtn').onclick = () => saveSettings(); 
+            document.getElementById('addSectionBtn').onclick = () => addSection(); 
+            document.getElementById('addSlideBtn').onclick = () => addSlide(); 
+            document.getElementById('saveLocationBtn').onclick = () => saveLocation(); 
+            document.getElementById('contentForm').onsubmit = (e) => { e.preventDefault(); saveContent(); }; 
+            document.getElementById('deleteContentBtn').onclick = () => { const section = document.getElementById('contentSection').value; const id = document.getElementById('contentId').value; if (id) deleteContent(section, id); }; 
+            document.getElementById('contentType').onchange = (e) => toggleImageVideoFields(e.target.value); 
+            document.getElementById('prevSlide').onclick = () => changeSlide(-1); 
+            document.getElementById('nextSlide').onclick = () => changeSlide(1); 
+            document.querySelectorAll('.tab').forEach(t => { t.onclick = () => { document.querySelectorAll('.tab').forEach(tt => tt.classList.remove('active')); t.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); document.getElementById(t.dataset.tab + 'Tab').classList.add('active'); }; }); 
+        }
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('overlay').classList.toggle('active'); }
+        function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('active'); }
+        function openModal() { document.getElementById('adminModal').classList.add('active'); document.getElementById('overlay').classList.add('active'); gsap.fromTo('.modal-container', { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.2)" }); }
+        function closeModal() { document.getElementById('adminModal').classList.remove('active'); document.getElementById('overlay').classList.remove('active'); resetForm(); }
+        function escapeHtml(str) { if (!str) return ''; return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+        function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+    </script>
+</body>
+</html>
