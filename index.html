@@ -48,13 +48,50 @@
             --shadow-sm: 0 4px 12px rgba(0,0,0,0.05); --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
             --shadow-lg: 0 20px 40px rgba(0,0,0,0.12); --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
         }
-        body { font-family: 'Cairo', sans-serif; background: var(--gray-bg); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
+        body { font-family: 'Cairo', sans-serif; background: var(--gray-bg); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; visibility: visible; }
         .bg-pattern { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: linear-gradient(135deg, #f0f4f8 0%, #e8eef3 100%); }
         .bg-pattern::before { content: ''; position: absolute; width: 100%; height: 100%; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(26,90,122,0.03)" stroke-width="1"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>'); background-repeat: repeat; background-size: 32px; opacity: 0.6; }
         
-        /* Hero Slider */
-        .hero-slider { position: relative; height: 100vh; min-height: 600px; max-height: 900px; overflow: hidden; }
-        .header { position: absolute; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.2); backdrop-filter: blur(12px); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease; }
+        /* Hero Slider with Wave Effect */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            max-height: 900px;
+            overflow: hidden;
+            will-change: transform;
+        }
+        
+        /* Wave overlay at bottom */
+        .hero-slider::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C44.77,102.13,105.07,105.58,157,96.65,236.51,83.23,280.64,67.23,321.39,56.44Z" fill="%23f5f7fa"></path></svg>') repeat-x;
+            background-size: 1200px 100px;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
         .header.scrolled { background: rgba(10,43,62,0.85); }
         .header.scrolled .logo-text h1, .header.scrolled .logo-text p, .header.scrolled .nav-link, .header.scrolled .menu-btn { color: white; }
         .logo { display: flex; align-items: center; gap: 1rem; cursor: pointer; }
@@ -66,29 +103,34 @@
         .nav-link::after { content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s ease; }
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
         .menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: white; }
+        
+        /* Mobile Menu */
         .mobile-menu { position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); z-index: 1100; transition: 0.3s; padding: 80px 20px; }
         .mobile-menu.open { right: 0; }
         .mobile-nav-link { display: block; padding: 12px 20px; font-weight: 600; color: var(--text-dark); border-radius: 12px; margin-bottom: 8px; }
         .mobile-nav-link:hover { background: var(--primary); color: white; transform: translateX(-5px); }
         .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1050; display: none; }
         .overlay.active { display: block; }
-        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; z-index: 1; transition: visibility 0s linear 0.8s; }
-        .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: visibility 0s linear 0s; }
-        .slide-img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.65); border-radius: 0 0 80px 80px; transition: transform 8s ease; clip-path: polygon(0% 0%, 100% 0%, 100% 88%, 50% 100%, 0% 88%); }
-        .slide.active .slide-img { transform: scale(1.02); }
+        
+        /* Slides - Full Image No Crop */
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; z-index: 1; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
+        .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity 0.8s ease, visibility 0s linear 0s; }
+        .slide-img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.65); transition: transform 8s ease; will-change: transform; }
+        .slide.active .slide-img { transform: scale(1.03); }
         .slide-overlay { position: absolute; bottom: 25%; right: 10%; left: 10%; text-align: center; color: white; z-index: 3; }
         .slide-overlay h2 { font-size: clamp(1.5rem, 5vw, 3rem); font-weight: 800; margin-bottom: 1rem; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
         .slide-overlay p { font-size: clamp(0.9rem, 3vw, 1.2rem); }
-        .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); border: none; width: 52px; height: 52px; border-radius: 50%; color: white; cursor: pointer; z-index: 20; transition: var(--transition); }
-        .slider-btn:hover { background: var(--primary); transform: translateY(-50%) scale(1.1); }
-        .slider-btn.prev { left: 30px; } .slider-btn.next { right: 30px; }
+        
+        /* Slider Dots Only (No Navigation Buttons) */
         .slider-dots { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 20; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); padding: 8px 20px; border-radius: 40px; }
         .dot { width: 30px; height: 8px; border-radius: 20px; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s ease; }
         .dot.active { width: 50px; background: var(--gold); box-shadow: 0 0 10px rgba(201,160,61,0.5); }
         
         /* Main Content */
-        .main-content { max-width: 1300px; margin: 0 auto; padding: 4rem 2rem; position: relative; z-index: 2; }
-        .section-block { margin-bottom: 6rem; opacity: 0; }
+        .main-content { max-width: 1300px; margin: -40px auto 0 auto; padding: 2rem 2rem 4rem; position: relative; z-index: 20; background: var(--gray-bg); border-radius: 40px 40px 0 0; will-change: transform; }
+        .section-block { margin-bottom: 6rem; opacity: 0; will-change: transform, opacity; }
+        
+        /* Animations */
         .section-animate-1 { animation: fadeInLeftPremium 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards !important; }
         .section-animate-2 { animation: fadeInRightPremium 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards !important; }
         .section-animate-3 { animation: zoomInRotate 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) forwards !important; }
@@ -138,7 +180,7 @@
         .map-container iframe { width: 100%; height: 100%; min-height: 400px; border: none; }
         
         /* Footer */
-        .footer { background: var(--primary-dark); color: var(--white); padding: 3rem 2rem 1.5rem; margin-top: 4rem; position: relative; }
+        .footer { background: var(--primary-dark); color: var(--white); padding: 3rem 2rem 1.5rem; margin-top: 2rem; position: relative; }
         .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold)); }
         .footer-content { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
         .footer-section h4 { margin-bottom: 1rem; font-size: 1.1rem; display: inline-block; position: relative; }
@@ -186,15 +228,25 @@
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 24px; margin: 1rem 0; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 24px; }
         
+        /* Detail Page Styles */
+        .detail-page { max-width: 900px; margin: 2rem auto; background: white; border-radius: 28px; padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .back-button { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: white; padding: 10px 24px; border-radius: 40px; text-decoration: none; margin-bottom: 1.5rem; transition: var(--transition); }
+        .back-button:hover { background: var(--primary-dark); transform: translateX(-5px); }
+        
+        /* Hide navigation buttons */
+        .slider-btn { display: none; }
+        
         @media (max-width: 768px) {
             .nav-menu { display: none; } .menu-btn { display: block; }
             .hero-slider { height: 70vh; min-height: 500px; }
             .slide-overlay { bottom: 20%; }
-            .main-content { padding: 2rem 1rem; }
+            .main-content { padding: 1.5rem 1rem 2rem; margin-top: -30px; }
+            .cards-grid { grid-template-columns: 1fr; }
             .location-wrapper { grid-template-columns: 1fr; }
             .slider-dots { padding: 5px 15px; }
             .dot { width: 20px; } .dot.active { width: 35px; }
             .map-container, .map-container iframe { min-height: 300px; }
+            .hero-slider::after { height: 40px; background-size: 800px 50px; }
         }
     </style>
 </head>
@@ -210,8 +262,6 @@
             <div class="nav-menu" id="navMenu"></div>
             <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
         </div>
-        <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-right"></i></button>
-        <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-left"></i></button>
         <div class="slider-dots" id="sliderDots"></div>
     </div>
     <div class="mobile-menu" id="mobileMenu"><div id="mobileNavMenu"></div><hr style="margin:1rem 0"><div class="mobile-nav-link" id="adminMobileBtn"><i class="fas fa-cog"></i> لوحة التحكم</div></div>
@@ -219,7 +269,7 @@
     <div class="main-content" id="mainContent"></div>
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-section"><h4>عن الجمعية</h4><p>الجمعية المصرية لأبحاث السرطان هي أكبر هيئة علمية متخصصة في مجال الأورام والبحث العلمي.</p><div class="social"><a href="#"><i class="fab fa-facebook-f"></i></div></div>
+            <div class="footer-section"><h4>عن الجمعية</h4><p>الجمعية المصرية لأبحاث السرطان هي أكبر هيئة علمية متخصصة في مجال الأورام والبحث العلمي.</p><div class="social"><a href="https://www.facebook.com/share/v/1E4LvWBa9z/"><i class="fab fa-facebook-f"></i></div></div>
             <div class="footer-section"><h4>اتصل بنا</h4><p><i class="fas fa-phone"></i> <span id="footerPhone">+20 123 456 789</span></p><p><i class="fas fa-envelope"></i> <span id="footerEmail">info@eacr.org</span></p><p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">القاهرة، مصر</span></p></div>
         </div>
         <div class="footer-bottom"><p id="copyright">© 2026 الجمعية المصرية لأبحاث السرطان</p></div>
@@ -312,8 +362,13 @@
             const params = new URLSearchParams(window.location.search);
             if (params.get('c') && params.get('s')) { await showDetailPage(params.get('s'), params.get('c')); return; }
             try { editor = await ClassicEditor.create(document.querySelector('#contentText'), { language: 'ar', toolbar: ['heading', 'bold', 'italic', 'link', 'undo', 'redo'] }); } catch(e) { console.error(e); }
-            AOS.init({ duration: 800, once: false, mirror: true, offset: 100 });
-            gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            
+            // Defer non-critical animations
+            setTimeout(() => {
+                AOS.init({ duration: 800, once: false, mirror: true, offset: 100 });
+                gsap.registerPlugin(ScrollTrigger, TextPlugin);
+            }, 100);
+            
             await loadAllData();
             setupEvents();
             startSlider();
@@ -338,10 +393,12 @@
                             section.classList.add(`section-animate-${animNumber}`);
                             section.setAttribute('data-animated', 'true');
                             globalAnimationCounter++;
-                            gsap.fromTo(section.querySelectorAll('.card'), 
-                                { opacity: 0, y: 40, scale: 0.95 },
-                                { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.2)", clearProps: "all" }
-                            );
+                            if (section.querySelectorAll('.card').length) {
+                                gsap.fromTo(section.querySelectorAll('.card'), 
+                                    { opacity: 0, y: 40, scale: 0.95 },
+                                    { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.2)", clearProps: "all" }
+                                );
+                            }
                             intersectionObserver.unobserve(section);
                         }
                         section.classList.add('visible');
@@ -427,7 +484,7 @@
         }
         
         function animateMagicFadeOut(slide, cb) { gsap.to(slide.querySelector('.slide-img'), {scale:1.1,filter:"blur(8px) brightness(0.5)",duration:0.6,ease:"power2.in"}); gsap.to(slide.querySelector('.slide-overlay'),{opacity:0,y:-30,duration:0.4,ease:"power2.in",onComplete:cb}); }
-        function animateMagicFadeIn(slide) { let img=slide.querySelector('.slide-img'), overlay=slide.querySelector('.slide-overlay'); gsap.set(img,{scale:1.15,filter:"blur(10px) brightness(0.7)"}); gsap.set(overlay,{opacity:0,y:30}); gsap.to(img,{scale:1,filter:"blur(0px) brightness(0.65)",duration:1.2,ease:"expo.out"}); gsap.to(overlay,{opacity:1,y:0,duration:0.8,delay:0.3,ease:"back.out(1.2)"}); for(let i=0;i<20;i++){ let p=document.createElement('div'); p.style.cssText=`position:absolute;width:${Math.random()*8+2}px;height:${Math.random()*8+2}px;background:rgba(255,255,255,${Math.random()*0.6+0.2});border-radius:50%;bottom:20%;left:${Math.random()*100}%;pointer-events:none;z-index:10`; slide.appendChild(p); gsap.to(p,{y:-300+Math.random()*200,x:(Math.random()-0.5)*250,opacity:0,scale:0,duration:1.2+Math.random(),ease:"power1.out",onComplete:()=>p.remove()}); } }
+        function animateMagicFadeIn(slide) { let img=slide.querySelector('.slide-img'), overlay=slide.querySelector('.slide-overlay'); gsap.set(img,{scale:1.15,filter:"blur(10px) brightness(0.7)"}); gsap.set(overlay,{opacity:0,y:30}); gsap.to(img,{scale:1,filter:"blur(0px) brightness(0.65)",duration:1.2,ease:"expo.out"}); gsap.to(overlay,{opacity:1,y:0,duration:0.8,delay:0.3,ease:"back.out(1.2)"}); }
         
         function renderSlider() {
             const container = document.getElementById('sliderContainer'), dotsContainer = document.getElementById('sliderDots');
@@ -451,7 +508,31 @@
         function changeSlide(d) { if(isAnimating) return; let slides=document.querySelectorAll('.slide'), dots=document.querySelectorAll('.dot'); if(!slides.length) return; isAnimating=true; let old=slides[currentSlide], newIdx=(currentSlide+d+slides.length)%slides.length; animateMagicFadeOut(old,()=>{ old.classList.remove('active'); if(dots[currentSlide]) dots[currentSlide].classList.remove('active'); currentSlide=newIdx; let newSlide=slides[currentSlide]; newSlide.classList.add('active'); if(dots[currentSlide]) dots[currentSlide].classList.add('active'); animateMagicFadeIn(newSlide); setTimeout(()=>{isAnimating=false;},1000); }); }
         function goToSlide(i) { if(isAnimating||i===currentSlide) return; let slides=document.querySelectorAll('.slide'), dots=document.querySelectorAll('.dot'); if(!slides.length) return; isAnimating=true; let old=slides[currentSlide]; animateMagicFadeOut(old,()=>{ old.classList.remove('active'); if(dots[currentSlide]) dots[currentSlide].classList.remove('active'); currentSlide=i; let newSlide=slides[currentSlide]; newSlide.classList.add('active'); if(dots[currentSlide]) dots[currentSlide].classList.add('active'); animateMagicFadeIn(newSlide); setTimeout(()=>{isAnimating=false;},1000); }); }
         
-        async function showDetailPage(sId,cId) { let snap = await firebase.get(firebase.ref(firebase.db,`contents/${sId}/${cId}`)); let item=snap.val(); if(!item){ document.body.innerHTML='<div style="padding:50px;text-align:center"><h2>المحتوى غير موجود</h2><a href="/">العودة</a></div>'; return; } let media=''; if(item.type==='image'||item.type==='mixed') media=`<img src="${item.image}" style="width:100%; margin:1rem 0; border-radius:24px;">`; else if(item.type==='video') media=`<div class="video-container"><iframe src="${getYouTubeEmbedUrl(item.video)}" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`; document.body.innerHTML=`<div style="max-width:900px;margin:2rem auto;background:white;border-radius:28px;padding:2rem;box-shadow:0 20px 40px rgba(0,0,0,0.1)"><a href="/" style="display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:white;padding:10px 24px;border-radius:40px;text-decoration:none;margin-bottom:1.5rem"><i class="fas fa-arrow-right"></i> العودة</a><h1 style="color:var(--primary-dark);margin-bottom:1rem">${escapeHtml(item.title)}</h1>${media}<div>${item.text||''}</div><button onclick="navigator.clipboard.writeText(window.location.href);alert('تم نسخ الرابط')" style="margin-top:1.5rem;padding:10px 24px;background:var(--primary);color:white;border:none;border-radius:40px;cursor:pointer"><i class="fas fa-share-alt"></i> مشاركة</button></div>`; }
+        async function showDetailPage(sId,cId) { 
+            let snap = await firebase.get(firebase.ref(firebase.db,`contents/${sId}/${cId}`)); 
+            let item=snap.val(); 
+            if(!item){ 
+                document.body.innerHTML='<div style="padding:50px;text-align:center"><h2>المحتوى غير موجود</h2><a href="/" style="background:#1a5a7a;color:white;padding:10px 20px;border-radius:40px;text-decoration:none;">العودة للرئيسية</a></div>'; 
+                return; 
+            } 
+            let media=''; 
+            if(item.type==='image'||item.type==='mixed') media=`<img src="${item.image}" style="width:100%; margin:1rem 0; border-radius:24px;">`; 
+            else if(item.type==='video') media=`<div class="video-container"><iframe src="${getYouTubeEmbedUrl(item.video)}" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+            document.body.innerHTML = `
+                <div class="bg-pattern"></div>
+                <div class="detail-page">
+                    <a href="/" class="back-button"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+                    <h1 style="color:var(--primary-dark);margin-bottom:1rem">${escapeHtml(item.title)}</h1>
+                    ${media}
+                    <div>${item.text||''}</div>
+                    <button onclick="navigator.clipboard.writeText(window.location.href);alert('تم نسخ الرابط')" style="margin-top:1.5rem;padding:10px 24px;background:var(--primary);color:white;border:none;border-radius:40px;cursor:pointer"><i class="fas fa-share-alt"></i> مشاركة</button>
+                </div>
+                <footer class="footer" style="margin-top:2rem">
+                    <div class="footer-content"><div class="footer-section"><h4>عن الجمعية</h4><p>الجمعية المصرية لأبحاث السرطان هي أكبر هيئة علمية متخصصة في مجال الأورام والبحث العلمي.</p></div></div>
+                    <div class="footer-bottom"><p>© 2025 الجمعية المصرية لأبحاث السرطان</p></div>
+                </footer>
+            `;
+        }
         
         function shareContent(sId,id) { navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?s=${sId}&c=${id}`); showToast('تم نسخ الرابط'); }
         function renderSectionsList() { const c=document.getElementById('sectionsList'); if(!c) return; c.innerHTML=''; sectionsData.forEach(s=>{ let div=document.createElement('div'); div.className='list-item'; div.innerHTML=`<div><i class="${s.icon}"></i> <strong>${escapeHtml(s.name)}</strong></div><button class="btn btn-danger btn-sm" onclick="deleteSection('${s.id}')">حذف</button>`; c.appendChild(div); }); }
@@ -484,8 +565,6 @@
             document.getElementById('contentForm').onsubmit=(e)=>{ e.preventDefault(); saveContent(); }; 
             document.getElementById('deleteContentBtn').onclick=()=>{ let sec=document.getElementById('contentSection').value, id=document.getElementById('contentId').value; if(id) deleteContent(sec,id); }; 
             document.getElementById('contentType').onchange=(e)=>toggleImageVideoFields(e.target.value); 
-            document.getElementById('prevSlide').onclick=()=>changeSlide(-1); 
-            document.getElementById('nextSlide').onclick=()=>changeSlide(1); 
             document.querySelectorAll('.tab').forEach(t=>{ t.onclick=()=>{ document.querySelectorAll('.tab').forEach(tt=>tt.classList.remove('active')); t.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(t.dataset.tab+'Tab').classList.add('active'); }; }); 
         }
         function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('overlay').classList.toggle('active'); }
