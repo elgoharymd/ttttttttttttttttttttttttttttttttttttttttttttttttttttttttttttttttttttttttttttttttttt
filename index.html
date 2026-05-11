@@ -2,18 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>الجمعية المصرية لأبحاث السرطان | EACR</title>
-    <meta name="description" content="الجمعية المصرية لأبحاث السرطان - تحت رعاية أ.د. محمد لبيب سالم">
-    <meta name="theme-color" content="#0a2b3e">
-    <link rel="icon" type="image/png" href="https://img.icons8.com/ios-filled/100/0a2b3e/cancer-ribbon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن | EACR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     
     <!-- Firebase -->
@@ -42,537 +34,866 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary-dark: #0a2b3e; --primary: #1a5a7a; --primary-light: #2c8eb3;
-            --accent: #4aadc6; --gold: #c9a03d; --white: #ffffff;
-            --gray-bg: #f5f7fa; --text-dark: #1e293b; --text-muted: #64748b;
-            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05); --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
-            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12); --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            --primary-dark: #0a2b3e;
+            --primary: #1a5a7a;
+            --primary-light: #2c8eb3;
+            --accent: #4aadc6;
+            --gold: #c9a03d;
+            --white: #ffffff;
+            --gray-bg: #f5f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
         }
-        body { font-family: 'Cairo', sans-serif; background: var(--gray-bg); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; visibility: visible; }
-        .bg-pattern { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: linear-gradient(135deg, #f0f4f8 0%, #e8eef3 100%); }
-        .bg-pattern::before { content: ''; position: absolute; width: 100%; height: 100%; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(26,90,122,0.03)" stroke-width="1"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>'); background-repeat: repeat; background-size: 32px; opacity: 0.6; }
-        
-        /* Hero Slider with Wave Effect */
-        .hero-slider {
-            position: relative;
-            height: 100vh;
-            min-height: 600px;
-            max-height: 900px;
-            overflow: hidden;
-            will-change: transform;
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gray-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
         }
         
-        /* Wave overlay at bottom */
-        .hero-slider::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
+        /* Login Page */
+        .login-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        }
+        .login-card {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+        .login-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .login-card h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+        .login-card input {
             width: 100%;
-            height: 80px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C44.77,102.13,105.07,105.58,157,96.65,236.51,83.23,280.64,67.23,321.39,56.44Z" fill="%23f5f7fa"></path></svg>') repeat-x;
-            background-size: 1200px 100px;
-            z-index: 15;
-            pointer-events: none;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
         }
-
-        /* Header */
-        .header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(12px);
-            padding: 0.8rem 2rem;
+        .login-card button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .login-card button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .error-msg { color: #dc2626; margin-top: 0.5rem; font-size: 0.8rem; display: none; }
+        
+        /* Admin Panel */
+        .admin-panel { display: none; }
+        .admin-header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.3);
-            transition: all 0.3s ease;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
-        .header.scrolled { background: rgba(10,43,62,0.85); }
-        .header.scrolled .logo-text h1, .header.scrolled .logo-text p, .header.scrolled .nav-link, .header.scrolled .menu-btn { color: white; }
-        .logo { display: flex; align-items: center; gap: 1rem; cursor: pointer; }
-        .logo-img { width: 52px; height: 52px; object-fit: cover; border-radius: 16px; border: 2px solid rgba(255,255,255,0.5); }
-        .logo-text h1 { font-size: 1.25rem; font-weight: 800; color: white; text-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .logo-text p { font-size: 0.7rem; color: rgba(255,255,255,0.9); }
-        .nav-menu { display: flex; gap: 2rem; }
-        .nav-link { color: white; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: var(--transition); position: relative; }
-        .nav-link::after { content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s ease; }
-        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-        .menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: white; }
+        .admin-header h1 { font-size: 1.3rem; }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .logout-btn:hover { background: rgba(255,255,255,0.3); }
         
-        /* Mobile Menu */
-        .mobile-menu { position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); z-index: 1100; transition: 0.3s; padding: 80px 20px; }
-        .mobile-menu.open { right: 0; }
-        .mobile-nav-link { display: block; padding: 12px 20px; font-weight: 600; color: var(--text-dark); border-radius: 12px; margin-bottom: 8px; }
-        .mobile-nav-link:hover { background: var(--primary); color: white; transform: translateX(-5px); }
-        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 1050; display: none; }
-        .overlay.active { display: block; }
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
         
-        /* Slides - Full Image No Crop */
-        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; z-index: 1; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
-        .slide.active { opacity: 1; visibility: visible; z-index: 2; transition: opacity 0.8s ease, visibility 0s linear 0s; }
-        .slide-img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(0.65); transition: transform 8s ease; will-change: transform; }
-        .slide.active .slide-img { transform: scale(1.03); }
-        .slide-overlay { position: absolute; bottom: 25%; right: 10%; left: 10%; text-align: center; color: white; z-index: 3; }
-        .slide-overlay h2 { font-size: clamp(1.5rem, 5vw, 3rem); font-weight: 800; margin-bottom: 1rem; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
-        .slide-overlay p { font-size: clamp(0.9rem, 3vw, 1.2rem); }
-        
-        /* Slider Dots Only (No Navigation Buttons) */
-        .slider-dots { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 20; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); padding: 8px 20px; border-radius: 40px; }
-        .dot { width: 30px; height: 8px; border-radius: 20px; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s ease; }
-        .dot.active { width: 50px; background: var(--gold); box-shadow: 0 0 10px rgba(201,160,61,0.5); }
-        
-        /* Main Content */
-        .main-content { max-width: 1300px; margin: -40px auto 0 auto; padding: 2rem 2rem 4rem; position: relative; z-index: 20; background: var(--gray-bg); border-radius: 40px 40px 0 0; will-change: transform; }
-        .section-block { margin-bottom: 6rem; opacity: 0; will-change: transform, opacity; }
-        
-        /* Animations */
-        .section-animate-1 { animation: fadeInLeftPremium 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards !important; }
-        .section-animate-2 { animation: fadeInRightPremium 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards !important; }
-        .section-animate-3 { animation: zoomInRotate 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) forwards !important; }
-        .section-animate-4 { animation: flipInYCustom 0.8s ease forwards !important; }
-        .section-animate-5 { animation: bounceSlideUp 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards !important; }
-        .section-animate-6 { animation: scaleBlurIn 0.9s ease forwards !important; }
-        
-        @keyframes fadeInLeftPremium { from { opacity: 0; transform: translateX(-80px) rotate(-2deg); filter: blur(5px); } to { opacity: 1; transform: translateX(0) rotate(0); filter: blur(0); } }
-        @keyframes fadeInRightPremium { from { opacity: 0; transform: translateX(80px) rotate(2deg); filter: blur(5px); } to { opacity: 1; transform: translateX(0) rotate(0); filter: blur(0); } }
-        @keyframes zoomInRotate { from { opacity: 0; transform: scale(0.7) rotate(-10deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-        @keyframes flipInYCustom { from { opacity: 0; transform: perspective(400px) rotateY(90deg); } to { opacity: 1; transform: perspective(400px) rotateY(0); } }
-        @keyframes bounceSlideUp { from { opacity: 0; transform: translateY(100px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes scaleBlurIn { from { opacity: 0; transform: scale(0.5); filter: blur(8px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
-        
-        .section-title { text-align: center; margin-bottom: 3rem; }
-        .section-title h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; color: var(--primary-dark); display: inline-block; padding-bottom: 1rem; position: relative; }
-        .section-title h2::after { content: ''; position: absolute; bottom: 0; right: 50%; transform: translateX(50%); width: 80px; height: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px; }
-        
-        /* Cards Grid */
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
-        .card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition); cursor: pointer; border: 1px solid rgba(0,0,0,0.04); }
-        .card:hover { transform: translateY(-12px); box-shadow: var(--shadow-lg); }
-        .card-img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease; border-radius: 24px 24px 0 0; }
-        .card-img.small { height: 160px; }
-        .card-img.medium { height: 220px; }
-        .card-img.large { height: 320px; }
-        .card:hover .card-img { transform: scale(1.05); }
-        .video-thumb { position: relative; overflow: hidden; }
-        .video-play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(0,0,0,0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; transition: var(--transition); z-index: 2; }
-        .card:hover .video-play-icon { transform: translate(-50%, -50%) scale(1.1); background: var(--primary); }
-        .card-content { padding: 1.5rem; }
-        .card-title { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem; }
-        .card-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #edf2f7; padding-top: 1rem; }
-        .card-date { font-size: 0.75rem; color: var(--text-muted); }
-        .share-btn { background: none; border: none; color: var(--primary); cursor: pointer; transition: var(--transition); font-size: 1rem; }
-        .share-btn:hover { transform: rotate(360deg) scale(1.1); color: var(--gold); }
-        
-        /* Location Section */
-        .location-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: var(--white); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-md); transition: var(--transition); }
-        .location-wrapper:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
-        .location-info { padding: 2rem; background: linear-gradient(135deg, var(--white), #f8fafc); }
-        .info-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #e2e8f0; transition: var(--transition); }
-        .info-row:hover { transform: translateX(-5px); color: var(--primary); }
-        .info-row i { width: 32px; color: var(--primary); font-size: 1.2rem; }
-        .map-container { width: 100%; min-height: 400px; background: #e2e8f0; }
-        .map-container iframe { width: 100%; height: 100%; min-height: 400px; border: none; }
-        
-        /* Footer */
-        .footer { background: var(--primary-dark); color: var(--white); padding: 3rem 2rem 1.5rem; margin-top: 2rem; position: relative; }
-        .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent), var(--gold)); }
-        .footer-content { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
-        .footer-section h4 { margin-bottom: 1rem; font-size: 1.1rem; display: inline-block; position: relative; }
-        .footer-section h4::after { content: ''; position: absolute; bottom: -5px; right: 0; width: 30px; height: 2px; background: var(--gold); }
-        .footer-section .social { display: flex; gap: 1rem; margin-top: 1rem; }
-        .footer-section .social a { color: var(--white); font-size: 1.2rem; transition: var(--transition); }
-        .footer-section .social a:hover { transform: translateY(-3px); color: var(--gold); }
-        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
-        
-        /* Admin FAB */
-        .admin-fab { position: fixed; bottom: 30px; left: 30px; width: 56px; height: 56px; border-radius: 28px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-lg); z-index: 100; border: none; transition: var(--transition); }
-        .admin-fab:hover { transform: scale(1.1) rotate(90deg); background: var(--primary-dark); }
-        
-        /* Modal */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; align-items: center; justify-content: center; }
-        .modal.active { display: flex; }
-        .modal-container { background: var(--white); width: 90%; max-width: 1000px; max-height: 85vh; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
-        .modal-header { background: var(--primary-dark); color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
-        .modal-header button { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
-        .modal-body { padding: 1.5rem; overflow-y: auto; }
-        .tabs { display: flex; gap: 0.5rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .tab { padding: 0.5rem 1.2rem; cursor: pointer; border-radius: 40px; transition: var(--transition); }
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .tab {
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .tab:hover { background: #e2e8f0; }
         .tab.active { background: var(--primary); color: white; }
+        
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        .form-group { margin-bottom: 1rem; }
-        .form-label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
-        .form-input, .form-textarea, .form-select { width: 100%; padding: 0.7rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; font-family: inherit; transition: var(--transition); }
-        .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,90,122,0.1); }
-        .btn { padding: 0.5rem 1.2rem; border: none; border-radius: 40px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        
+        .form-group { margin-bottom: 1.2rem; }
+        .form-label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,90,122,0.1);
+        }
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
         .btn-primary { background: var(--primary); color: white; }
         .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
         .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; transform: translateY(-2px); }
         .btn-sm { padding: 0.3rem 0.8rem; font-size: 0.8rem; }
-        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
-        .section-manager { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .section-tag { background: #e2e8f0; padding: 0.4rem 1rem; border-radius: 40px; cursor: pointer; transition: var(--transition); }
+        .btn-success { background: #10b981; color: white; }
+        
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: white;
+        }
+        .section-manager {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .section-tag {
+            background: #e2e8f0;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
         .section-tag.active { background: var(--primary); color: white; }
-        .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--primary-dark); color: white; padding: 0.7rem 1.5rem; border-radius: 40px; z-index: 3000; transition: 0.3s; opacity: 0; }
-        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+        
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #e2e8f0;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        .upload-area:hover { border-color: var(--primary); background: #f1f5f9; }
+        .upload-area.drag-over { border-color: var(--primary); background: #e0f2fe; }
+        .image-preview { max-width: 100%; max-height: 200px; border-radius: 12px; margin-top: 1rem; }
+        .upload-result {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .upload-url {
+            flex: 1;
+            font-size: 0.8rem;
+            word-break: break-all;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        .copy-link-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            cursor: pointer;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            z-index: 1000;
+            transition: 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; }
         .loading { text-align: center; padding: 2rem; }
-        .spinner { width: 40px; height: 40px; border: 3px solid #e2e8f0; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
-        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 24px; margin: 1rem 0; }
-        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 24px; }
-        
-        /* Detail Page Styles */
-        .detail-page { max-width: 900px; margin: 2rem auto; background: white; border-radius: 28px; padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-        .back-button { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: white; padding: 10px 24px; border-radius: 40px; text-decoration: none; margin-bottom: 1.5rem; transition: var(--transition); }
-        .back-button:hover { background: var(--primary-dark); transform: translateX(-5px); }
-        
-        /* Hide navigation buttons */
-        .slider-btn { display: none; }
         
         @media (max-width: 768px) {
-            .nav-menu { display: none; } .menu-btn { display: block; }
-            .hero-slider { height: 70vh; min-height: 500px; }
-            .slide-overlay { bottom: 20%; }
-            .main-content { padding: 1.5rem 1rem 2rem; margin-top: -30px; }
-            .cards-grid { grid-template-columns: 1fr; }
-            .location-wrapper { grid-template-columns: 1fr; }
-            .slider-dots { padding: 5px 15px; }
-            .dot { width: 20px; } .dot.active { width: 35px; }
-            .map-container, .map-container iframe { min-height: 300px; }
-            .hero-slider::after { height: 40px; background-size: 800px 50px; }
+            .admin-header { flex-direction: column; text-align: center; }
+            .tabs { justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <div class="bg-pattern"></div>
-    <div class="hero-slider" id="heroSlider">
-        <div class="slider-container" id="sliderContainer"></div>
-        <div class="header" id="mainHeader">
-            <div class="logo">
-                <img id="logoImage" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgX9rhgPtuooaGs_nb76bjyyvT8xkUUuvkwbxG3YjZorCEXP1suduZp7b9Q3pv4qbaa3NwL5vnjVYRYxHGF7im6ABCwP-IL0wAHkyVTHBB2A0xoCMSDsNRDpKjmcmNnTw2DT8d7FQ0zvzXNr0XmOaX95M8uvmeKWGrNVtVvP6Z-0fjIxKIlDueLHkJrNB5g/s1150/1021.jpg" class="logo-img">
-                <div class="logo-text"><h1 id="siteTitle">الجمعية المصرية لأبحاث السرطان</h1><p id="siteSubtitle">تحت رعاية أ.د. محمد لبيب سالم</p></div>
-            </div>
-            <div class="nav-menu" id="navMenu"></div>
-            <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
-        </div>
-        <div class="slider-dots" id="sliderDots"></div>
-    </div>
-    <div class="mobile-menu" id="mobileMenu"><div id="mobileNavMenu"></div><hr style="margin:1rem 0"><div class="mobile-nav-link" id="adminMobileBtn"><i class="fas fa-cog"></i> لوحة التحكم</div></div>
-    <div class="overlay" id="overlay"></div>
-    <div class="main-content" id="mainContent"></div>
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section"><h4>عن الجمعية</h4><p>الجمعية المصرية لأبحاث السرطان هي أكبر هيئة علمية متخصصة في مجال الأورام والبحث العلمي.</p></div>
-            <div class="footer-section"><h4>اتصل بنا</h4><p><i class="fas fa-phone"></i> <span id="footerPhone">+20 123 456 789</span></p><p><i class="fas fa-envelope"></i> <span id="footerEmail">info@eacr.org</span></p><p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">القاهرة، مصر</span></p></div>
-        </div>
-        <div class="footer-bottom"><p id="copyright">© 2026 الجمعية المصرية لأبحاث السرطان</p></div>
-    </footer>
-    <div class="admin-fab" id="adminFab"><i class="fas fa-cog"></i></div>
-    <div class="modal" id="adminModal">
-        <div class="modal-container">
-            <div class="modal-header"><h3><i class="fas fa-cog"></i> لوحة التحكم</h3><button id="closeModalBtn">&times;</button></div>
-            <div class="modal-body">
-                <div class="tabs" id="adminTabs">
-                    <div class="tab active" data-tab="settings">الإعدادات</div>
-                    <div class="tab" data-tab="sections">الأقسام</div>
-                    <div class="tab" data-tab="slider">السلايدر</div>
-                    <div class="tab" data-tab="content">المحتوى</div>
-                    <div class="tab" data-tab="location">مكان المؤتمر</div>
-                </div>
-                <div id="settingsTab" class="tab-content active">
-                    <div class="form-group"><label class="form-label">رابط اللوجو</label><input type="text" id="settingsLogo" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">عنوان الموقع</label><input type="text" id="settingsTitle" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">النص السفلي</label><input type="text" id="settingsSubtitle" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">رقم الهاتف</label><input type="text" id="settingsPhone" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input type="email" id="settingsEmail" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">عنوان المؤتمر</label><input type="text" id="settingsAddress" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">حقوق النشر</label><input type="text" id="settingsCopyright" class="form-input"></div>
-                    <button class="btn btn-primary" id="saveSettingsBtn">حفظ الإعدادات</button>
-                </div>
-                <div id="sectionsTab" class="tab-content">
-                    <div class="form-group"><label class="form-label">اسم القسم</label><input type="text" id="newSectionName" class="form-input" placeholder="مثال: أخبار"></div>
-                    <div class="form-group"><label class="form-label">أيقونة القسم</label><input type="text" id="newSectionIcon" class="form-input" placeholder="fas fa-newspaper"></div>
-                    <button class="btn btn-primary" id="addSectionBtn">+ إضافة قسم</button>
-                    <h4 style="margin:1rem 0">الأقسام الحالية</h4>
-                    <div id="sectionsList"></div>
-                </div>
-                <div id="sliderTab" class="tab-content">
-                    <div class="form-group"><label class="form-label">رابط الصورة</label><input type="text" id="slideImage" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">العنوان</label><input type="text" id="slideTitle" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">النص</label><input type="text" id="slideText" class="form-input"></div>
-                    <button class="btn btn-primary" id="addSlideBtn">+ إضافة شريحة</button>
-                    <h4 style="margin:1rem 0">الصور الحالية</h4>
-                    <div id="sliderList"></div>
-                </div>
-                <div id="contentTab" class="tab-content">
-                    <div class="section-manager" id="sectionManager"></div>
-                    <form id="contentForm">
-                        <input type="hidden" id="contentId"><input type="hidden" id="contentSection">
-                        <div class="form-group"><label><input type="checkbox" id="isPinned"> تثبيت</label></div>
-                        <div class="form-group"><label class="form-label">العنوان</label><input type="text" id="contentTitle" class="form-input"></div>
-                        <div class="form-group"><label class="form-label">النوع</label>
-                            <select id="contentType" class="form-select">
-                                <option value="text">نص</option><option value="image">صورة</option><option value="video">فيديو</option><option value="mixed">نص + صورة</option>
-                            </select>
-                        </div>
-                        <div id="imageGroup" class="form-group" style="display:none">
-                            <label class="form-label">رابط الصورة</label>
-                            <input type="text" id="contentImage" class="form-input" placeholder="https://example.com/image.jpg">
-                            <label class="form-label" style="margin-top:0.5rem">حجم الصورة</label>
-                            <select id="imageSize" class="form-select"><option value="small">صغير (160px)</option><option value="medium" selected>متوسط (220px)</option><option value="large">كبير (320px)</option></select>
-                        </div>
-                        <div id="videoGroup" class="form-group" style="display:none">
-                            <label class="form-label">رابط الفيديو (YouTube)</label>
-                            <input type="text" id="contentVideo" class="form-input" placeholder="https://www.youtube.com/watch?v=...">
-                        </div>
-                        <div class="form-group"><label class="form-label">المحتوى</label><textarea id="contentText" class="form-textarea" rows="5"></textarea></div>
-                        <button type="submit" class="btn btn-primary">حفظ</button>
-                        <button type="button" id="deleteContentBtn" class="btn btn-danger" style="display:none">حذف</button>
-                    </form>
-                    <div id="contentList" style="margin-top:1rem"></div>
-                </div>
-                <div id="locationTab" class="tab-content">
-                    <div class="form-group"><label class="form-label">عنوان المكان</label><input type="text" id="locationAddress" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">رابط الخريطة (Embed)</label><input type="text" id="locationMapUrl" class="form-input" placeholder="https://www.google.com/maps/embed?..."></div>
-                    <div class="form-group"><label class="form-label">خط العرض</label><input type="text" id="locationLat" class="form-input" placeholder="30.0444"></div>
-                    <div class="form-group"><label class="form-label">خط الطول</label><input type="text" id="locationLng" class="form-input" placeholder="31.2357"></div>
-                    <div class="form-group"><label class="form-label">وصف إضافي</label><textarea id="locationDesc" class="form-textarea" rows="3"></textarea></div>
-                    <button class="btn btn-primary" id="saveLocationBtn">حفظ</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="toast" id="toast"></div>
 
-    <script>
-        let editor, currentSlide = 0, slideInterval, sectionsData = [], slidesData = [], isAnimating = false, globalAnimationCounter = 0;
+<!-- Login Page -->
+<div class="login-page" id="loginPage">
+    <div class="login-card">
+        <i class="fas fa-shield-alt"></i>
+        <h2>لوحة تحكم الأدمن</h2>
+        <input type="password" id="loginPassword" placeholder="كلمة المرور" autocomplete="off">
+        <button id="loginBtn">تسجيل الدخول</button>
+        <div class="error-msg" id="loginError">كلمة المرور غير صحيحة</div>
+    </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+        <h1><i class="fas fa-cog"></i> لوحة تحكم الأدمن - الجمعية المصرية لأبحاث السرطان</h1>
+        <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</button>
+    </div>
+    
+    <div class="admin-container">
+        <div class="tabs" id="adminTabs">
+            <div class="tab active" data-tab="settings">الإعدادات</div>
+            <div class="tab" data-tab="sections">الأقسام</div>
+            <div class="tab" data-tab="slider">السلايدر</div>
+            <div class="tab" data-tab="content">المحتوى</div>
+            <div class="tab" data-tab="location">مكان المؤتمر</div>
+            <div class="tab" data-tab="upload">رفع الصور</div>
+        </div>
         
-        function stripHtml(html) { if (!html) return ''; const tmp = document.createElement('div'); tmp.innerHTML = html; return tmp.textContent || tmp.innerText || ''; }
-        function getYouTubeEmbedUrl(url) { if (!url) return null; let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/); if (match) return `https://www.youtube.com/embed/${match[1]}?rel=0&enablejsapi=1`; return url; }
-        function getYouTubeThumbnail(url) { if (!url) return null; let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/); if (match) return `https://img.youtube.com/vi/${match[1]}/maxresdefault.jpg`; return null; }
+        <!-- Settings Tab -->
+        <div id="settingsTab" class="tab-content active">
+            <div class="form-group"><label class="form-label">رابط اللوجو</label><input type="text" id="settingsLogo" class="form-input"></div>
+            <div class="form-group"><label class="form-label">عنوان الموقع</label><input type="text" id="settingsTitle" class="form-input"></div>
+            <div class="form-group"><label class="form-label">النص السفلي</label><input type="text" id="settingsSubtitle" class="form-input"></div>
+            <div class="form-group"><label class="form-label">رقم الهاتف</label><input type="text" id="settingsPhone" class="form-input"></div>
+            <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input type="email" id="settingsEmail" class="form-input"></div>
+            <div class="form-group"><label class="form-label">عنوان المؤتمر</label><input type="text" id="settingsAddress" class="form-input"></div>
+            <div class="form-group"><label class="form-label">حقوق النشر</label><input type="text" id="settingsCopyright" class="form-input"></div>
+            <button class="btn btn-primary" id="saveSettingsBtn">حفظ الإعدادات</button>
+        </div>
         
-        document.addEventListener('DOMContentLoaded', async () => {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('c') && params.get('s')) { await showDetailPage(params.get('s'), params.get('c')); return; }
-            try { editor = await ClassicEditor.create(document.querySelector('#contentText'), { language: 'ar', toolbar: ['heading', 'bold', 'italic', 'link', 'undo', 'redo'] }); } catch(e) { console.error(e); }
-            
-            // Defer non-critical animations
-            setTimeout(() => {
-                AOS.init({ duration: 800, once: false, mirror: true, offset: 100 });
-                gsap.registerPlugin(ScrollTrigger, TextPlugin);
-            }, 100);
-            
-            await loadAllData();
-            setupEvents();
-            startSlider();
-            setupScrollAnimationSystem();
-            setupHeaderScroll();
+        <!-- Sections Tab -->
+        <div id="sectionsTab" class="tab-content">
+            <div class="form-group"><label class="form-label">اسم القسم</label><input type="text" id="newSectionName" class="form-input" placeholder="مثال: أخبار"></div>
+            <div class="form-group"><label class="form-label">أيقونة القسم</label><input type="text" id="newSectionIcon" class="form-input" placeholder="fas fa-newspaper"></div>
+            <button class="btn btn-primary" id="addSectionBtn">+ إضافة قسم</button>
+            <h4 style="margin:1rem 0">الأقسام الحالية</h4>
+            <div id="sectionsList"></div>
+        </div>
+        
+        <!-- Slider Tab -->
+        <div id="sliderTab" class="tab-content">
+            <div class="form-group"><label class="form-label">رابط الصورة</label><input type="text" id="slideImage" class="form-input"></div>
+            <div class="form-group"><label class="form-label">العنوان</label><input type="text" id="slideTitle" class="form-input"></div>
+            <div class="form-group"><label class="form-label">النص</label><input type="text" id="slideText" class="form-input"></div>
+            <button class="btn btn-primary" id="addSlideBtn">+ إضافة شريحة</button>
+            <h4 style="margin:1rem 0">الصور الحالية</h4>
+            <div id="sliderList"></div>
+        </div>
+        
+        <!-- Content Tab -->
+        <div id="contentTab" class="tab-content">
+            <div class="section-manager" id="sectionManager"></div>
+            <form id="contentForm">
+                <input type="hidden" id="contentId"><input type="hidden" id="contentSection">
+                <div class="form-group"><label><input type="checkbox" id="isPinned"> تثبيت</label></div>
+                <div class="form-group"><label class="form-label">العنوان</label><input type="text" id="contentTitle" class="form-input"></div>
+                <div class="form-group"><label class="form-label">النوع</label>
+                    <select id="contentType" class="form-select">
+                        <option value="text">نص</option><option value="image">صورة</option><option value="video">فيديو</option><option value="mixed">نص + صورة</option>
+                    </select>
+                </div>
+                <div id="imageGroup" class="form-group" style="display:none">
+                    <label class="form-label">رابط الصورة</label>
+                    <input type="text" id="contentImage" class="form-input" placeholder="https://example.com/image.jpg">
+                    <label class="form-label" style="margin-top:0.5rem">حجم الصورة</label>
+                    <select id="imageSize" class="form-select"><option value="small">صغير (160px)</option><option value="medium" selected>متوسط (220px)</option><option value="large">كبير (320px)</option></select>
+                </div>
+                <div id="videoGroup" class="form-group" style="display:none">
+                    <label class="form-label">رابط الفيديو (YouTube)</label>
+                    <input type="text" id="contentVideo" class="form-input" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="form-group"><label class="form-label">المحتوى</label><textarea id="contentText" class="form-textarea" rows="5"></textarea></div>
+                <button type="submit" class="btn btn-primary">حفظ</button>
+                <button type="button" id="deleteContentBtn" class="btn btn-danger" style="display:none">حذف</button>
+            </form>
+            <div id="contentList" style="margin-top:1rem"></div>
+        </div>
+        
+        <!-- Location Tab -->
+        <div id="locationTab" class="tab-content">
+            <div class="form-group"><label class="form-label">عنوان المكان</label><input type="text" id="locationAddress" class="form-input"></div>
+            <div class="form-group"><label class="form-label">رابط الخريطة (Embed)</label><input type="text" id="locationMapUrl" class="form-input" placeholder="https://www.google.com/maps/embed?..."></div>
+            <div class="form-group"><label class="form-label">خط العرض</label><input type="text" id="locationLat" class="form-input" placeholder="30.0444"></div>
+            <div class="form-group"><label class="form-label">خط الطول</label><input type="text" id="locationLng" class="form-input" placeholder="31.2357"></div>
+            <div class="form-group"><label class="form-label">وصف إضافي</label><textarea id="locationDesc" class="form-textarea" rows="3"></textarea></div>
+            <button class="btn btn-primary" id="saveLocationBtn">حفظ</button>
+        </div>
+        
+        <!-- Upload Images Tab -->
+        <div id="uploadTab" class="tab-content">
+            <div class="form-group">
+                <label class="form-label">رفع صورة إلى ImgBB</label>
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 0.5rem; display: block;"></i>
+                    <p>اسحب الصورة هنا أو اضغط للاختيار</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">تدعم PNG, JPG, JPEG, GIF, WEBP</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display:none; text-align:center; padding:1rem;">
+                    <div class="spinner"></div> جاري رفع الصورة...
+                </div>
+                <div id="uploadResult" style="display: none;"></div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">رابط الصورة الناتج</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="currentUploadUrl" class="form-input" readonly placeholder="سيظهر رابط الصورة هنا">
+                    <button id="copyUploadUrlBtn" class="btn btn-success btn-sm" style="white-space: nowrap;"><i class="fas fa-copy"></i> نسخ</button>
+                </div>
+                <p class="form-label" style="margin-top: 0.5rem; font-size: 0.8rem;">يمكنك استخدام هذا الرابط في أي حقل رابط صورة</p>
+            </div>
+            <hr style="margin: 1rem 0;">
+            <h4>آخر الصور المرفوعة</h4>
+            <div id="recentUploads"></div>
+            <button id="clearUploadHistoryBtn" class="btn btn-danger btn-sm" style="margin-top: 0.5rem;">مسح السجل</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    let editor;
+    let sectionsData = [];
+    let slidesData = [];
+    const ADMIN_PASSWORD = "admin123";
+    const IMGBB_API_KEY = "926c4a15635bfbd9038815bcbc0184ad";
+    let uploadedImagesHistory = [];
+    
+    // Helper functions
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function showToast(msg) { let toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+    
+    // Login/Logout
+    function checkAuth() {
+        if(localStorage.getItem('adminAuthenticated') === 'true') {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            initAdminPanel();
+        } else {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+    }
+    
+    document.getElementById('loginBtn').onclick = () => {
+        const pwd = document.getElementById('loginPassword').value;
+        if(pwd === ADMIN_PASSWORD) {
+            localStorage.setItem('adminAuthenticated', 'true');
+            checkAuth();
+        } else {
+            document.getElementById('loginError').style.display = 'block';
+        }
+    };
+    
+    document.getElementById('logoutBtn').onclick = () => {
+        localStorage.removeItem('adminAuthenticated');
+        checkAuth();
+    };
+    
+    document.getElementById('loginPassword').onkeypress = (e) => {
+        if(e.key === 'Enter') document.getElementById('loginBtn').click();
+    };
+    
+    // Load Data Functions
+    async function loadSettings() {
+        firebase.onValue(firebase.ref(firebase.db, 'settings'), (snap) => {
+            const d = snap.val();
+            if(d) {
+                document.getElementById('settingsLogo').value = d.logo || '';
+                document.getElementById('settingsTitle').value = d.siteTitle || '';
+                document.getElementById('settingsSubtitle').value = d.siteSubtitle || '';
+                document.getElementById('settingsPhone').value = d.phone || '';
+                document.getElementById('settingsEmail').value = d.email || '';
+                document.getElementById('settingsAddress').value = d.address || '';
+                document.getElementById('settingsCopyright').value = d.copyright || '';
+            }
         });
-
-        function setupScrollAnimationSystem() {
-            const observer = new MutationObserver(() => { observeAllSections(); });
-            observer.observe(document.getElementById('mainContent'), { childList: true, subtree: true });
-            observeAllSections();
-        }
-        
-        function observeAllSections() {
-            const sections = document.querySelectorAll('.section-block');
-            const intersectionObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const section = entry.target;
-                        if (!section.hasAttribute('data-animated')) {
-                            const animNumber = (globalAnimationCounter % 6) + 1;
-                            section.classList.add(`section-animate-${animNumber}`);
-                            section.setAttribute('data-animated', 'true');
-                            globalAnimationCounter++;
-                            if (section.querySelectorAll('.card').length) {
-                                gsap.fromTo(section.querySelectorAll('.card'), 
-                                    { opacity: 0, y: 40, scale: 0.95 },
-                                    { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.2)", clearProps: "all" }
-                                );
-                            }
-                            intersectionObserver.unobserve(section);
-                        }
-                        section.classList.add('visible');
-                    }
+    }
+    
+    async function loadSections() {
+        firebase.onValue(firebase.ref(firebase.db, 'sections'), async (snap) => {
+            let data = snap.val();
+            if(!data || Object.keys(data).length === 0) {
+                const defaults = [
+                    {name:'الرئيسية', icon:'fas fa-home', order:0},
+                    {name:'أخبار', icon:'fas fa-newspaper', order:1},
+                    {name:'الفعاليات', icon:'fas fa-calendar-alt', order:2},
+                    {name:'المتحدثون', icon:'fas fa-users', order:3},
+                    {name:'الفيديوهات', icon:'fas fa-video', order:4}
+                ];
+                for(let i=0; i<defaults.length; i++) await firebase.set(firebase.ref(firebase.db, `sections/${i}`), defaults[i]);
+                data = defaults;
+            }
+            sectionsData = Object.entries(data).map(([id,val]) => ({id, ...val})).sort((a,b) => (a.order||0)-(b.order||0));
+            renderSectionsList();
+            renderSectionManager();
+        });
+    }
+    
+    async function loadSlides() {
+        firebase.onValue(firebase.ref(firebase.db, 'slides'), (snap) => {
+            let data = snap.val();
+            slidesData = data ? Object.entries(data).map(([id,val]) => ({id, ...val})).sort((a,b) => (a.order||0)-(b.order||0)) : [];
+            renderSliderList();
+        });
+    }
+    
+    async function loadLocation() {
+        firebase.onValue(firebase.ref(firebase.db, 'location'), (snap) => {
+            const d = snap.val();
+            if(d) {
+                document.getElementById('locationAddress').value = d.address || '';
+                document.getElementById('locationMapUrl').value = d.mapUrl || '';
+                document.getElementById('locationLat').value = d.lat || '';
+                document.getElementById('locationLng').value = d.lng || '';
+                document.getElementById('locationDesc').value = d.desc || '';
+            }
+        });
+    }
+    
+    async function loadContentList(sectionId) {
+        firebase.onValue(firebase.ref(firebase.db, `contents/${sectionId}`), (snap) => {
+            let data = snap.val();
+            let container = document.getElementById('contentList');
+            if(!container) return;
+            container.innerHTML = '';
+            if(data && Object.keys(data).length > 0) {
+                Object.entries(data).map(([id,val]) => ({id, ...val})).forEach(item => {
+                    let div = document.createElement('div');
+                    div.className = 'list-item';
+                    div.innerHTML = `<div><strong>${escapeHtml(item.title)}</strong></div>
+                                    <div>
+                                        <button class="btn btn-primary btn-sm" onclick="editContent('${sectionId}','${item.id}')">تعديل</button>
+                                        <button class="btn btn-danger btn-sm" onclick="deleteContent('${sectionId}','${item.id}')">حذف</button>
+                                    </div>`;
+                    container.appendChild(div);
                 });
-            }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
-            sections.forEach(section => { if (!section.hasAttribute('data-animated')) intersectionObserver.observe(section); });
-        }
-
-        function setupHeaderScroll() {
-            const header = document.getElementById('mainHeader');
-            window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 100); });
-        }
-
-        async function loadAllData() { await loadSettings(); await loadSections(); await loadSlides(); await loadLocation(); }
-        async function loadSettings() { firebase.onValue(firebase.ref(firebase.db, 'settings'), (snap) => { const d = snap.val(); if(d){ if(d.logo) document.getElementById('logoImage').src=d.logo; if(d.siteTitle) document.getElementById('siteTitle').textContent=d.siteTitle; if(d.siteSubtitle) document.getElementById('siteSubtitle').textContent=d.siteSubtitle; if(d.phone) document.getElementById('footerPhone').textContent=d.phone; if(d.email) document.getElementById('footerEmail').textContent=d.email; if(d.address) document.getElementById('footerAddress').textContent=d.address; if(d.copyright) document.getElementById('copyright').textContent=d.copyright; document.getElementById('settingsLogo').value=d.logo||''; document.getElementById('settingsTitle').value=d.siteTitle||''; document.getElementById('settingsSubtitle').value=d.siteSubtitle||''; document.getElementById('settingsPhone').value=d.phone||''; document.getElementById('settingsEmail').value=d.email||''; document.getElementById('settingsAddress').value=d.address||''; document.getElementById('settingsCopyright').value=d.copyright||''; } }); }
-        
-        async function loadSections() {
-            firebase.onValue(firebase.ref(firebase.db, 'sections'), async (snap) => {
-                let data = snap.val();
-                if(!data || Object.keys(data).length===0){
-                    const defaults = [{name:'الرئيسية',icon:'fas fa-home',order:0},{name:'أخبار',icon:'fas fa-newspaper',order:1},{name:'الفعاليات',icon:'fas fa-calendar-alt',order:2},{name:'المتحدثون',icon:'fas fa-users',order:3},{name:'الفيديوهات',icon:'fas fa-video',order:4},{name:'مكان المؤتمر',icon:'fas fa-map-marker-alt',order:5}];
-                    for(let i=0;i<defaults.length;i++) await firebase.set(firebase.ref(firebase.db,`sections/${i}`),defaults[i]);
-                    data = defaults;
-                }
-                sectionsData = Object.entries(data).map(([id,val])=>({id,...val})).sort((a,b)=>(a.order||0)-(b.order||0));
-                renderNavigation(); renderSectionsList(); renderSectionManager(); renderAllSections();
+            } else {
+                container.innerHTML = '<div class="empty-state">لا يوجد محتوى</div>';
+            }
+        });
+    }
+    
+    function renderSectionsList() {
+        const container = document.getElementById('sectionsList');
+        if(!container) return;
+        container.innerHTML = '';
+        sectionsData.forEach(s => {
+            let div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `<div><i class="${s.icon}"></i> <strong>${escapeHtml(s.name)}</strong></div>
+                            <button class="btn btn-danger btn-sm" onclick="deleteSection('${s.id}')">حذف</button>`;
+            container.appendChild(div);
+        });
+    }
+    
+    function renderSectionManager() {
+        const container = document.getElementById('sectionManager');
+        if(!container) return;
+        container.innerHTML = '';
+        sectionsData.forEach(s => {
+            let tag = document.createElement('div');
+            tag.className = 'section-tag';
+            tag.textContent = s.name;
+            tag.onclick = () => {
+                document.querySelectorAll('.section-tag').forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                document.getElementById('contentSection').value = s.id;
+                loadContentList(s.id);
+            };
+            container.appendChild(tag);
+        });
+        if(sectionsData[0]) document.querySelector('.section-tag')?.click();
+    }
+    
+    function renderSliderList() {
+        const container = document.getElementById('sliderList');
+        if(!container) return;
+        container.innerHTML = '';
+        if(slidesData.length) {
+            slidesData.forEach(s => {
+                let div = document.createElement('div');
+                div.className = 'list-item';
+                div.innerHTML = `<div><img src="${s.image}" style="width:50px;height:50px;object-fit:cover;border-radius:12px"> <strong>${escapeHtml(s.title || 'بدون عنوان')}</strong></div>
+                                <button class="btn btn-danger btn-sm" onclick="deleteSlide('${s.id}')">حذف</button>`;
+                container.appendChild(div);
             });
+        } else {
+            container.innerHTML = '<div class="empty-state">لا توجد صور في السلايدر</div>';
         }
-        
-        async function loadSlides() { firebase.onValue(firebase.ref(firebase.db, 'slides'), (snap) => { let data = snap.val(); slidesData = data ? Object.entries(data).map(([id,val])=>({id,...val})).sort((a,b)=>(a.order||0)-(b.order||0)) : [{image:'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200',title:'المؤتمر المصري لأبحاث السرطان',text:'نسعى معاً لمستقبل أفضل'},{image:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200',title:'بمشاركة نخبة من العلماء',text:'أكثر من 100 متحدث عالمي'}]; renderSlider(); renderSliderList(); }); }
-        async function loadLocation() { firebase.onValue(firebase.ref(firebase.db, 'location'), (snap) => { const d = snap.val(); if(d){ document.getElementById('locationAddress').value = d.address || ''; document.getElementById('locationMapUrl').value = d.mapUrl || ''; document.getElementById('locationLat').value = d.lat || ''; document.getElementById('locationLng').value = d.lng || ''; document.getElementById('locationDesc').value = d.desc || ''; } renderLocation(); }); }
-        
-        function renderNavigation() {
-            const navMenu = document.getElementById('navMenu'), mobileNav = document.getElementById('mobileNavMenu');
-            if(!navMenu) return;
-            navMenu.innerHTML = ''; mobileNav.innerHTML = '';
-            sectionsData.forEach(section => {
-                const link = document.createElement('a'); link.href='#'; link.className='nav-link'; link.setAttribute('data-section',section.id); link.innerHTML=`<i class="${section.icon}"></i> ${escapeHtml(section.name)}`; link.onclick=(e)=>{e.preventDefault(); scrollToSection(section.id);}; navMenu.appendChild(link);
-                const mobileLink = document.createElement('a'); mobileLink.href='#'; mobileLink.className='mobile-nav-link'; mobileLink.innerHTML=`<i class="${section.icon}"></i> ${escapeHtml(section.name)}`; mobileLink.onclick=(e)=>{e.preventDefault(); scrollToSection(section.id); closeMobileMenu();}; mobileNav.appendChild(mobileLink);
-            });
+    }
+    
+    // Save Functions
+    async function saveSettings() {
+        let data = {
+            logo: document.getElementById('settingsLogo').value,
+            siteTitle: document.getElementById('settingsTitle').value,
+            siteSubtitle: document.getElementById('settingsSubtitle').value,
+            phone: document.getElementById('settingsPhone').value,
+            email: document.getElementById('settingsEmail').value,
+            address: document.getElementById('settingsAddress').value,
+            copyright: document.getElementById('settingsCopyright').value,
+            updatedAt: Date.now()
+        };
+        await firebase.set(firebase.ref(firebase.db, 'settings'), data);
+        showToast('تم حفظ الإعدادات');
+    }
+    
+    async function addSection() {
+        let name = document.getElementById('newSectionName').value.trim();
+        let icon = document.getElementById('newSectionIcon').value.trim() || 'fas fa-folder';
+        if(!name) { showToast('أدخل اسم القسم'); return; }
+        let snap = await firebase.get(firebase.ref(firebase.db, 'sections'));
+        let count = snap.exists() ? Object.keys(snap.val()).length : 0;
+        await firebase.set(firebase.ref(firebase.db, `sections/${count}`), {name, icon, order: count});
+        document.getElementById('newSectionName').value = '';
+        document.getElementById('newSectionIcon').value = '';
+        showToast('تم إضافة القسم');
+    }
+    
+    window.deleteSection = async (id) => {
+        if(confirm('حذف القسم وجميع محتوياته؟')) {
+            await firebase.remove(firebase.ref(firebase.db, `sections/${id}`));
+            await firebase.remove(firebase.ref(firebase.db, `contents/${id}`));
+            showToast('تم الحذف');
         }
-        
-        function scrollToSection(sectionId) { const el = document.getElementById(`section-${sectionId}`); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); gsap.fromTo(el,{scale:0.96,opacity:0.8},{scale:1,opacity:1,duration:0.5,ease:"back.out(1.5)"}); } }
-        
-        function renderAllSections() {
-            const main = document.getElementById('mainContent'); if(!main) return;
-            main.innerHTML = ''; globalAnimationCounter = 0;
-            sectionsData.filter(s => s.name !== 'مكان المؤتمر').forEach(section => {
-                const sectionDiv = document.createElement('div'); sectionDiv.className='section-block'; sectionDiv.id=`section-${section.id}`;
-                sectionDiv.innerHTML = `<div class="section-title"><h2><i class="${section.icon}"></i> ${escapeHtml(section.name)}</h2></div><div class="cards-grid" id="grid-${section.id}"><div class="loading"><div class="spinner"></div></div></div>`;
-                main.appendChild(sectionDiv);
-                firebase.onValue(firebase.ref(firebase.db, `contents/${section.id}`), (snap) => {
-                    const data = snap.val(), grid = document.getElementById(`grid-${section.id}`);
-                    if(!grid) return;
-                    grid.innerHTML = '';
-                    if(data && Object.keys(data).length > 0){
-                        const items = Object.entries(data).map(([id,val])=>({id,...val})).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
-                        items.forEach(item => grid.appendChild(createCard(section.id, item)));
-                        gsap.fromTo(grid.children, {opacity:0,y:30,scale:0.95},{opacity:1,y:0,scale:1,duration:0.5,stagger:0.08,ease:"back.out(1.2)",clearProps:"all"});
-                    } else grid.innerHTML = '<div class="empty-state">📭 لا يوجد محتوى. قم بإضافة محتوى من لوحة التحكم</div>';
-                });
-            });
-            const locationDiv = document.createElement('div'); locationDiv.className='section-block'; locationDiv.id='section-location'; locationDiv.style.opacity='1'; locationDiv.innerHTML = `<div class="section-title"><h2><i class="fas fa-map-marker-alt"></i> مكان المؤتمر</h2></div><div id="locationContainer" class="loading"><div class="spinner"></div></div>`;
-            main.appendChild(locationDiv);
-            setTimeout(()=>{ observeAllSections(); },300);
+    };
+    
+    async function addSlide() {
+        let img = document.getElementById('slideImage').value.trim();
+        let title = document.getElementById('slideTitle').value.trim();
+        let text = document.getElementById('slideText').value.trim();
+        if(!img) { showToast('أدخل رابط الصورة'); return; }
+        await firebase.set(firebase.ref(firebase.db, `slides/${Date.now()}`), {image: img, title, text, order: Date.now()});
+        document.getElementById('slideImage').value = '';
+        document.getElementById('slideTitle').value = '';
+        document.getElementById('slideText').value = '';
+        showToast('تم إضافة الشريحة');
+    }
+    
+    window.deleteSlide = async (id) => {
+        if(confirm('حذف الشريحة؟')) {
+            await firebase.remove(firebase.ref(firebase.db, `slides/${id}`));
+            showToast('تم الحذف');
         }
-        
-        function createCard(sectionId, item) {
-            const card = document.createElement('div'); card.className='card';
-            let media = '', imageSizeClass = item.imageSize || 'medium';
-            if(item.type === 'video'){
-                const thumb = getYouTubeThumbnail(item.video) || 'https://placehold.co/600x400/1a5a7a/white?text=فيديو';
-                media = `<div class="video-thumb" style="position:relative;"><img src="${thumb}" class="card-img ${imageSizeClass}" onerror="this.src='https://placehold.co/600x400/1a5a7a/white?text=فيديو'"><div class="video-play-icon"><i class="fas fa-play"></i></div></div>`;
-            } else if(item.type === 'image' || item.type === 'mixed'){
-                const imgUrl = item.image || 'https://placehold.co/600x400/e2e8f0/64748b?text=صورة';
-                media = `<img src="${imgUrl}" class="card-img ${imageSizeClass}" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=خطأ'">`;
-            } else media = `<div class="card-img ${imageSizeClass}" style="background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;"><i class="fas fa-file-alt" style="font-size:3rem;color:white;"></i></div>`;
-            const cleanDesc = stripHtml(item.text || '').substring(0,100);
-            card.innerHTML = `${media}<div class="card-content"><h3 class="card-title">${escapeHtml(item.title||'بدون عنوان')}</h3><div class="card-desc">${escapeHtml(cleanDesc)}${(item.text&&item.text.length>100)?'...':''}</div><div class="card-footer"><span class="card-date"><i class="fas fa-calendar"></i> ${new Date(item.createdAt||Date.now()).toLocaleDateString('ar-EG')}</span><button class="share-btn" onclick="event.stopPropagation();shareContent('${sectionId}','${item.id}')"><i class="fas fa-share-alt"></i></button></div></div>`;
-            card.onclick = () => window.open(`?s=${sectionId}&c=${item.id}`, '_blank');
-            return card;
+    };
+    
+    async function saveContent() {
+        let sectionId = document.getElementById('contentSection').value;
+        let contentId = document.getElementById('contentId').value || Date.now().toString();
+        let data = {
+            title: document.getElementById('contentTitle').value,
+            type: document.getElementById('contentType').value,
+            image: document.getElementById('contentImage').value,
+            imageSize: document.getElementById('imageSize')?.value || 'medium',
+            video: document.getElementById('contentVideo').value,
+            text: editor ? editor.getData() : document.getElementById('contentText').value,
+            pinned: document.getElementById('isPinned').checked,
+            updatedAt: Date.now()
+        };
+        if(!document.getElementById('contentId').value) data.createdAt = Date.now();
+        await firebase.set(firebase.ref(firebase.db, `contents/${sectionId}/${contentId}`), data);
+        showToast('تم الحفظ');
+        resetForm();
+        loadContentList(sectionId);
+    }
+    
+    window.editContent = async (sectionId, id) => {
+        let snap = await firebase.get(firebase.ref(firebase.db, `contents/${sectionId}/${id}`));
+        let item = snap.val();
+        if(!item) return;
+        document.getElementById('contentSection').value = sectionId;
+        document.getElementById('contentId').value = id;
+        document.getElementById('contentTitle').value = item.title || '';
+        document.getElementById('contentType').value = item.type || 'text';
+        document.getElementById('contentImage').value = item.image || '';
+        if(document.getElementById('imageSize')) document.getElementById('imageSize').value = item.imageSize || 'medium';
+        document.getElementById('contentVideo').value = item.video || '';
+        document.getElementById('isPinned').checked = item.pinned || false;
+        if(editor) editor.setData(item.text || '');
+        document.getElementById('deleteContentBtn').style.display = 'inline-block';
+        toggleImageVideoFields(item.type);
+        // Switch to content tab
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('.tab[data-tab="content"]').classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('contentTab').classList.add('active');
+    };
+    
+    window.deleteContent = async (sectionId, id) => {
+        if(confirm('حذف المحتوى؟')) {
+            await firebase.remove(firebase.ref(firebase.db, `contents/${sectionId}/${id}`));
+            showToast('تم الحذف');
+            resetForm();
+            loadContentList(sectionId);
         }
+    };
+    
+    async function saveLocation() {
+        let data = {
+            address: document.getElementById('locationAddress').value,
+            mapUrl: document.getElementById('locationMapUrl').value,
+            lat: document.getElementById('locationLat').value,
+            lng: document.getElementById('locationLng').value,
+            desc: document.getElementById('locationDesc').value,
+            updatedAt: Date.now()
+        };
+        await firebase.set(firebase.ref(firebase.db, 'location'), data);
+        showToast('تم حفظ بيانات المكان');
+    }
+    
+    function resetForm() {
+        document.getElementById('contentId').value = '';
+        document.getElementById('contentTitle').value = '';
+        document.getElementById('contentImage').value = '';
+        if(document.getElementById('imageSize')) document.getElementById('imageSize').value = 'medium';
+        document.getElementById('contentVideo').value = '';
+        document.getElementById('isPinned').checked = false;
+        document.getElementById('deleteContentBtn').style.display = 'none';
+        if(editor) editor.setData('');
+    }
+    
+    function toggleImageVideoFields(type) {
+        document.getElementById('imageGroup').style.display = (type === 'image' || type === 'mixed') ? 'block' : 'none';
+        document.getElementById('videoGroup').style.display = (type === 'video') ? 'block' : 'none';
+    }
+    
+    // Image Upload Functions
+    async function uploadImageToImgBB(file) {
+        const progressDiv = document.getElementById('uploadProgress');
+        const resultDiv = document.getElementById('uploadResult');
+        const uploadArea = document.getElementById('uploadArea');
         
-        function animateMagicFadeOut(slide, cb) { gsap.to(slide.querySelector('.slide-img'), {scale:1.1,filter:"blur(8px) brightness(0.5)",duration:0.6,ease:"power2.in"}); gsap.to(slide.querySelector('.slide-overlay'),{opacity:0,y:-30,duration:0.4,ease:"power2.in",onComplete:cb}); }
-        function animateMagicFadeIn(slide) { let img=slide.querySelector('.slide-img'), overlay=slide.querySelector('.slide-overlay'); gsap.set(img,{scale:1.15,filter:"blur(10px) brightness(0.7)"}); gsap.set(overlay,{opacity:0,y:30}); gsap.to(img,{scale:1,filter:"blur(0px) brightness(0.65)",duration:1.2,ease:"expo.out"}); gsap.to(overlay,{opacity:1,y:0,duration:0.8,delay:0.3,ease:"back.out(1.2)"}); }
+        if(!file.type.match('image.*')) { showToast('الرجاء اختيار ملف صورة فقط'); return; }
+        if(file.size > 32 * 1024 * 1024) { showToast('حجم الصورة كبير جداً (الحد الأقصى 32MB)'); return; }
         
-        function renderSlider() {
-            const container = document.getElementById('sliderContainer'), dotsContainer = document.getElementById('sliderDots');
-            if(!container||!slidesData.length) return;
-            container.innerHTML=''; dotsContainer.innerHTML='';
-            slidesData.forEach((slide,idx)=>{ let sd=document.createElement('div'); sd.className=`slide ${idx===0?'active':''}`; sd.innerHTML=`<img src="${slide.image}" class="slide-img"><div class="slide-overlay"><h2>${escapeHtml(slide.title||'')}</h2><p>${escapeHtml(slide.text||'')}</p></div>`; container.appendChild(sd); let dot=document.createElement('div'); dot.className=`dot ${idx===0?'active':''}`; dot.onclick=()=>goToSlide(idx); dotsContainer.appendChild(dot); });
-            if(document.querySelector('.slide.active')) animateMagicFadeIn(document.querySelector('.slide.active'));
+        progressDiv.style.display = 'block';
+        uploadArea.style.display = 'none';
+        resultDiv.style.display = 'none';
+        
+        const formData = new FormData();
+        formData.append('key', IMGBB_API_KEY);
+        formData.append('image', file);
+        formData.append('expiration', '0');
+        
+        try {
+            const response = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: formData });
+            const data = await response.json();
+            
+            if(data.success) {
+                const imageUrl = data.data.url;
+                const historyItem = { url: imageUrl, timestamp: Date.now() };
+                uploadedImagesHistory.unshift(historyItem);
+                if(uploadedImagesHistory.length > 20) uploadedImagesHistory = uploadedImagesHistory.slice(0, 20);
+                await firebase.set(firebase.ref(firebase.db, 'uploadHistory'), uploadedImagesHistory);
+                
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                    <div class="upload-result">
+                        <span><i class="fas fa-check-circle" style="color:#10b981"></i> تم الرفع بنجاح!</span>
+                        <input type="text" class="upload-url" id="newUploadUrl" value="${imageUrl}" readonly>
+                        <button class="copy-link-btn" onclick="navigator.clipboard.writeText('${imageUrl}'); showToast('تم نسخ الرابط')"><i class="fas fa-copy"></i> نسخ</button>
+                    </div>
+                    <div style="margin-top: 0.5rem;"><img src="${imageUrl}" class="image-preview" onerror="this.style.display='none'"></div>
+                `;
+                document.getElementById('currentUploadUrl').value = imageUrl;
+                showToast('تم رفع الصورة بنجاح!');
+                renderRecentUploads();
+            } else {
+                showToast('فشل الرفع: ' + (data.error?.message || 'خطأ غير معروف'));
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<div class="upload-result" style="background:#fef2f2;"><span style="color:#dc2626">فشل الرفع</span></div>`;
+            }
+        } catch(error) {
+            showToast('خطأ في الاتصال');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<div class="upload-result" style="background:#fef2f2;"><span style="color:#dc2626">خطأ: ${error.message}</span></div>`;
+        } finally {
+            progressDiv.style.display = 'none';
+            uploadArea.style.display = 'block';
         }
-        
-        function renderLocation() {
-            const container = document.getElementById('locationContainer'); if(!container) return;
-            const address = document.getElementById('locationAddress')?.value||'', mapUrl = document.getElementById('locationMapUrl')?.value||'', lat = document.getElementById('locationLat')?.value||'', lng = document.getElementById('locationLng')?.value||'', desc = document.getElementById('locationDesc')?.value||'';
-            let mapHtml = '';
-            if(mapUrl && mapUrl.includes('embed')) mapHtml = `<iframe src="${mapUrl}" allowfullscreen loading="lazy"></iframe>`;
-            else if(lat && lng) mapHtml = `<iframe src="https://www.google.com/maps?q=${lat},${lng}&hl=ar&z=15&output=embed" allowfullscreen loading="lazy"></iframe>`;
-            else mapHtml = `<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110502.6033945867!2d31.18462243125!3d30.0444196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2z2KfZhNmF2YbZitmE2Kkg2KfZhNiz2YrYp9mG2Iwg2KfZhNiz2YrYp9ix!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" allowfullscreen loading="lazy"></iframe>`;
-            container.innerHTML = `<div class="location-wrapper"><div class="location-info">${address?`<div class="info-row"><i class="fas fa-location-dot"></i> <strong>العنوان:</strong> ${escapeHtml(address)}</div>`:''}${desc?`<div class="info-row"><i class="fas fa-info-circle"></i> ${escapeHtml(desc)}</div>`:''}${!address&&!desc?'<div class="empty-state">ℹ️ لم يتم إضافة معلومات</div>':''}</div><div class="map-container">${mapHtml}</div></div>`;
-        }
-        
-        function startSlider() { if(slideInterval) clearInterval(slideInterval); slideInterval = setInterval(()=>{ if(document.querySelectorAll('.slide').length>1 && !isAnimating) changeSlide(1); },7000); }
-        function changeSlide(d) { if(isAnimating) return; let slides=document.querySelectorAll('.slide'), dots=document.querySelectorAll('.dot'); if(!slides.length) return; isAnimating=true; let old=slides[currentSlide], newIdx=(currentSlide+d+slides.length)%slides.length; animateMagicFadeOut(old,()=>{ old.classList.remove('active'); if(dots[currentSlide]) dots[currentSlide].classList.remove('active'); currentSlide=newIdx; let newSlide=slides[currentSlide]; newSlide.classList.add('active'); if(dots[currentSlide]) dots[currentSlide].classList.add('active'); animateMagicFadeIn(newSlide); setTimeout(()=>{isAnimating=false;},1000); }); }
-        function goToSlide(i) { if(isAnimating||i===currentSlide) return; let slides=document.querySelectorAll('.slide'), dots=document.querySelectorAll('.dot'); if(!slides.length) return; isAnimating=true; let old=slides[currentSlide]; animateMagicFadeOut(old,()=>{ old.classList.remove('active'); if(dots[currentSlide]) dots[currentSlide].classList.remove('active'); currentSlide=i; let newSlide=slides[currentSlide]; newSlide.classList.add('active'); if(dots[currentSlide]) dots[currentSlide].classList.add('active'); animateMagicFadeIn(newSlide); setTimeout(()=>{isAnimating=false;},1000); }); }
-        
-        async function showDetailPage(sId,cId) { 
-            let snap = await firebase.get(firebase.ref(firebase.db,`contents/${sId}/${cId}`)); 
-            let item=snap.val(); 
-            if(!item){ 
-                document.body.innerHTML='<div style="padding:50px;text-align:center"><h2>المحتوى غير موجود</h2><a href="/" style="background:#1a5a7a;color:white;padding:10px 20px;border-radius:40px;text-decoration:none;">العودة للرئيسية</a></div>'; 
-                return; 
-            } 
-            let media=''; 
-            if(item.type==='image'||item.type==='mixed') media=`<img src="${item.image}" style="width:100%; margin:1rem 0; border-radius:24px;">`; 
-            else if(item.type==='video') media=`<div class="video-container"><iframe src="${getYouTubeEmbedUrl(item.video)}" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-            document.body.innerHTML = `
-                <div class="bg-pattern"></div>
-                <div class="detail-page">
-                    <a href="/" class="back-button"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
-                    <h1 style="color:var(--primary-dark);margin-bottom:1rem">${escapeHtml(item.title)}</h1>
-                    ${media}
-                    <div>${item.text||''}</div>
-                    <button onclick="navigator.clipboard.writeText(window.location.href);alert('تم نسخ الرابط')" style="margin-top:1.5rem;padding:10px 24px;background:var(--primary);color:white;border:none;border-radius:40px;cursor:pointer"><i class="fas fa-share-alt"></i> مشاركة</button>
+    }
+    
+    async function loadUploadHistory() {
+        try {
+            const snap = await firebase.get(firebase.ref(firebase.db, 'uploadHistory'));
+            if(snap.exists()) { uploadedImagesHistory = snap.val(); if(!Array.isArray(uploadedImagesHistory)) uploadedImagesHistory = []; }
+            else uploadedImagesHistory = [];
+            renderRecentUploads();
+        } catch(e) { console.error(e); uploadedImagesHistory = []; }
+    }
+    
+    async function clearUploadHistory() {
+        uploadedImagesHistory = [];
+        await firebase.set(firebase.ref(firebase.db, 'uploadHistory'), []);
+        renderRecentUploads();
+        showToast('تم مسح السجل');
+    }
+    
+    function renderRecentUploads() {
+        const container = document.getElementById('recentUploads');
+        if(!container) return;
+        if(!uploadedImagesHistory.length) { container.innerHTML = '<div class="empty-state">لا توجد صور مرفوعة سابقة</div>'; return; }
+        container.innerHTML = '';
+        uploadedImagesHistory.slice(0, 10).forEach((item) => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <img src="${item.url}" style="width:40px; height:40px; object-fit:cover; border-radius:8px;" onerror="this.style.display='none'">
+                    <span style="font-size:0.7rem; word-break:break-all;">${item.url.substring(0, 40)}...</span>
                 </div>
-                <footer class="footer" style="margin-top:2rem">
-                    <div class="footer-content"><div class="footer-section"><h4>عن الجمعية</h4><p>الجمعية المصرية لأبحاث السرطان هي أكبر هيئة علمية متخصصة في مجال الأورام والبحث العلمي.</p></div></div>
-                    <div class="footer-bottom"><p>© 2025 الجمعية المصرية لأبحاث السرطان</p></div>
-                </footer>
+                <div>
+                    <button class="btn btn-primary btn-sm" onclick="document.getElementById('currentUploadUrl').value='${item.url}'; showToast('تم تعيين الرابط')"><i class="fas fa-check"></i></button>
+                    <button class="btn btn-success btn-sm" onclick="navigator.clipboard.writeText('${item.url}'); showToast('تم نسخ الرابط')"><i class="fas fa-copy"></i></button>
+                </div>
             `;
-        }
+            container.appendChild(div);
+        });
+    }
+    
+    function setupImageUpload() {
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        if(!uploadArea) return;
         
-        function shareContent(sId,id) { navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?s=${sId}&c=${id}`); showToast('تم نسخ الرابط'); }
-        function renderSectionsList() { const c=document.getElementById('sectionsList'); if(!c) return; c.innerHTML=''; sectionsData.forEach(s=>{ let div=document.createElement('div'); div.className='list-item'; div.innerHTML=`<div><i class="${s.icon}"></i> <strong>${escapeHtml(s.name)}</strong></div><button class="btn btn-danger btn-sm" onclick="deleteSection('${s.id}')">حذف</button>`; c.appendChild(div); }); }
-        function renderSectionManager() { const c=document.getElementById('sectionManager'); if(!c) return; c.innerHTML=''; sectionsData.forEach(s=>{ let tag=document.createElement('div'); tag.className='section-tag'; tag.textContent=s.name; tag.onclick=()=>{ document.querySelectorAll('.section-tag').forEach(t=>t.classList.remove('active')); tag.classList.add('active'); document.getElementById('contentSection').value=s.id; loadContentList(s.id); }; c.appendChild(tag); }); if(sectionsData[0]) document.querySelector('.section-tag')?.click(); }
-        function renderSliderList() { const c=document.getElementById('sliderList'); if(!c) return; c.innerHTML=''; if(slidesData.length){ slidesData.forEach(s=>{ let div=document.createElement('div'); div.className='list-item'; div.innerHTML=`<div><img src="${s.image}" style="width:50px;height:50px;object-fit:cover;border-radius:12px"> <strong>${escapeHtml(s.title||'بدون عنوان')}</strong></div><button class="btn btn-danger btn-sm" onclick="deleteSlide('${s.id}')">حذف</button>`; c.appendChild(div); }); } else c.innerHTML='<div class="empty-state">لا توجد صور</div>'; }
-        async function loadContentList(sId) { firebase.onValue(firebase.ref(firebase.db,`contents/${sId}`), (snap)=>{ let data=snap.val(), c=document.getElementById('contentList'); if(!c) return; c.innerHTML=''; if(data && Object.keys(data).length>0){ Object.entries(data).map(([id,val])=>({id,...val})).forEach(item=>{ let div=document.createElement('div'); div.className='list-item'; div.innerHTML=`<div><strong>${escapeHtml(item.title)}</strong></div><div><button class="btn btn-primary btn-sm" onclick="editContent('${sId}','${item.id}')">تعديل</button> <button class="btn btn-danger btn-sm" onclick="deleteContent('${sId}','${item.id}')">حذف</button></div>`; c.appendChild(div); }); } }); }
+        uploadArea.onclick = () => fileInput.click();
+        fileInput.onchange = (e) => { if(e.target.files.length) uploadImageToImgBB(e.target.files[0]); };
         
-        async function saveSettings() { let data={ logo:document.getElementById('settingsLogo').value, siteTitle:document.getElementById('settingsTitle').value, siteSubtitle:document.getElementById('settingsSubtitle').value, phone:document.getElementById('settingsPhone').value, email:document.getElementById('settingsEmail').value, address:document.getElementById('settingsAddress').value, copyright:document.getElementById('settingsCopyright').value, updatedAt:Date.now() }; await firebase.set(firebase.ref(firebase.db,'settings'),data); showToast('تم حفظ الإعدادات'); location.reload(); }
-        async function addSection() { let name=document.getElementById('newSectionName').value.trim(), icon=document.getElementById('newSectionIcon').value.trim()||'fas fa-folder'; if(!name){ showToast('أدخل اسم القسم'); return; } let snap=await firebase.get(firebase.ref(firebase.db,'sections')); let count=snap.exists()?Object.keys(snap.val()).length:0; await firebase.set(firebase.ref(firebase.db,`sections/${count}`),{name,icon,order:count}); document.getElementById('newSectionName').value=''; document.getElementById('newSectionIcon').value=''; showToast('تم إضافة القسم'); }
-        window.deleteSection = async (id) => { if(confirm('حذف القسم وجميع محتوياته؟')){ await firebase.remove(firebase.ref(firebase.db,`sections/${id}`)); await firebase.remove(firebase.ref(firebase.db,`contents/${id}`)); showToast('تم الحذف'); } };
-        async function addSlide() { let img=document.getElementById('slideImage').value.trim(), title=document.getElementById('slideTitle').value.trim(), text=document.getElementById('slideText').value.trim(); if(!img){ showToast('أدخل رابط الصورة'); return; } await firebase.set(firebase.ref(firebase.db,`slides/${Date.now()}`),{image:img,title,text,order:Date.now()}); document.getElementById('slideImage').value=''; document.getElementById('slideTitle').value=''; document.getElementById('slideText').value=''; showToast('تم إضافة الشريحة'); }
-        window.deleteSlide = async (id) => { if(confirm('حذف الشريحة؟')){ await firebase.remove(firebase.ref(firebase.db,`slides/${id}`)); showToast('تم الحذف'); } };
-        async function saveContent() { let sectionId=document.getElementById('contentSection').value, contentId=document.getElementById('contentId').value||Date.now().toString(); let data={ title:document.getElementById('contentTitle').value, type:document.getElementById('contentType').value, image:document.getElementById('contentImage').value, imageSize:document.getElementById('imageSize')?.value||'medium', video:document.getElementById('contentVideo').value, text:editor?editor.getData():document.getElementById('contentText').value, pinned:document.getElementById('isPinned').checked, updatedAt:Date.now() }; if(!document.getElementById('contentId').value) data.createdAt=Date.now(); await firebase.set(firebase.ref(firebase.db,`contents/${sectionId}/${contentId}`),data); showToast('تم الحفظ'); resetForm(); }
-        window.editContent = async (sectionId,id) => { let snap=await firebase.get(firebase.ref(firebase.db,`contents/${sectionId}/${id}`)); let item=snap.val(); if(!item) return; document.getElementById('contentSection').value=sectionId; document.getElementById('contentId').value=id; document.getElementById('contentTitle').value=item.title||''; document.getElementById('contentType').value=item.type||'text'; document.getElementById('contentImage').value=item.image||''; if(document.getElementById('imageSize')) document.getElementById('imageSize').value=item.imageSize||'medium'; document.getElementById('contentVideo').value=item.video||''; document.getElementById('isPinned').checked=item.pinned||false; if(editor) editor.setData(item.text||''); document.getElementById('deleteContentBtn').style.display='inline-block'; toggleImageVideoFields(item.type); openModal(); };
-        window.deleteContent = async (sectionId,id) => { if(confirm('حذف المحتوى؟')){ await firebase.remove(firebase.ref(firebase.db,`contents/${sectionId}/${id}`)); showToast('تم الحذف'); resetForm(); } };
-        async function saveLocation() { let data={ address:document.getElementById('locationAddress').value, mapUrl:document.getElementById('locationMapUrl').value, lat:document.getElementById('locationLat').value, lng:document.getElementById('locationLng').value, desc:document.getElementById('locationDesc').value, updatedAt:Date.now() }; await firebase.set(firebase.ref(firebase.db,'location'),data); showToast('تم حفظ بيانات المكان'); renderLocation(); }
-        function resetForm() { document.getElementById('contentId').value=''; document.getElementById('contentTitle').value=''; document.getElementById('contentImage').value=''; if(document.getElementById('imageSize')) document.getElementById('imageSize').value='medium'; document.getElementById('contentVideo').value=''; document.getElementById('isPinned').checked=false; document.getElementById('deleteContentBtn').style.display='none'; if(editor) editor.setData(''); }
-        function toggleImageVideoFields(type) { document.getElementById('imageGroup').style.display=(type==='image'||type==='mixed')?'block':'none'; document.getElementById('videoGroup').style.display=(type==='video')?'block':'none'; }
+        uploadArea.ondragover = (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); };
+        uploadArea.ondragleave = () => uploadArea.classList.remove('drag-over');
+        uploadArea.ondrop = (e) => { e.preventDefault(); uploadArea.classList.remove('drag-over'); if(e.dataTransfer.files.length) uploadImageToImgBB(e.dataTransfer.files[0]); };
         
-        function setupEvents() { 
-            document.getElementById('menuBtn').onclick=()=>toggleMobileMenu(); 
-            document.getElementById('overlay').onclick=()=>{ closeMobileMenu(); closeModal(); }; 
-            document.getElementById('adminFab').onclick=()=>openModal(); 
-            document.getElementById('adminMobileBtn').onclick=()=>{ openModal(); closeMobileMenu(); }; 
-            document.getElementById('closeModalBtn').onclick=()=>closeModal(); 
-            document.getElementById('saveSettingsBtn').onclick=()=>saveSettings(); 
-            document.getElementById('addSectionBtn').onclick=()=>addSection(); 
-            document.getElementById('addSlideBtn').onclick=()=>addSlide(); 
-            document.getElementById('saveLocationBtn').onclick=()=>saveLocation(); 
-            document.getElementById('contentForm').onsubmit=(e)=>{ e.preventDefault(); saveContent(); }; 
-            document.getElementById('deleteContentBtn').onclick=()=>{ let sec=document.getElementById('contentSection').value, id=document.getElementById('contentId').value; if(id) deleteContent(sec,id); }; 
-            document.getElementById('contentType').onchange=(e)=>toggleImageVideoFields(e.target.value); 
-            document.querySelectorAll('.tab').forEach(t=>{ t.onclick=()=>{ document.querySelectorAll('.tab').forEach(tt=>tt.classList.remove('active')); t.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(t.dataset.tab+'Tab').classList.add('active'); }; }); 
-        }
-        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('overlay').classList.toggle('active'); }
-        function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('active'); }
-        function openModal() { document.getElementById('adminModal').classList.add('active'); document.getElementById('overlay').classList.add('active'); gsap.fromTo('.modal-container',{scale:0.95,opacity:0},{scale:1,opacity:1,duration:0.4,ease:"back.out(1.2)"}); }
-        function closeModal() { document.getElementById('adminModal').classList.remove('active'); document.getElementById('overlay').classList.remove('active'); resetForm(); }
-        function escapeHtml(str) { if(!str) return ''; return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-        function showToast(msg) { let toast=document.getElementById('toast'); toast.textContent=msg; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),2500); }
-    </script>
+        document.getElementById('copyUploadUrlBtn').onclick = () => {
+            const urlInput = document.getElementById('currentUploadUrl');
+            if(urlInput.value) { navigator.clipboard.writeText(urlInput.value); showToast('تم نسخ الرابط'); }
+            else showToast('لا يوجد رابط لنسخه');
+        };
+        document.getElementById('clearUploadHistoryBtn').onclick = () => { if(confirm('مسح السجل؟')) clearUploadHistory(); };
+    }
+    
+    // Initialize Admin Panel
+    async function initAdminPanel() {
+        // Initialize CKEditor
+        try {
+            editor = await ClassicEditor.create(document.querySelector('#contentText'), {
+                language: 'ar',
+                toolbar: ['heading', 'bold', 'italic', 'link', 'undo', 'redo']
+            });
+        } catch(e) { console.error(e); }
+        
+        await loadSettings();
+        await loadSections();
+        await loadSlides();
+        await loadLocation();
+        await loadUploadHistory();
+        setupImageUpload();
+        
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.onclick = () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(tab.dataset.tab + 'Tab').classList.add('active');
+            };
+        });
+        
+        // Form events
+        document.getElementById('saveSettingsBtn').onclick = () => saveSettings();
+        document.getElementById('addSectionBtn').onclick = () => addSection();
+        document.getElementById('addSlideBtn').onclick = () => addSlide();
+        document.getElementById('saveLocationBtn').onclick = () => saveLocation();
+        document.getElementById('contentForm').onsubmit = (e) => { e.preventDefault(); saveContent(); };
+        document.getElementById('deleteContentBtn').onclick = () => {
+            let sec = document.getElementById('contentSection').value;
+            let id = document.getElementById('contentId').value;
+            if(id) deleteContent(sec, id);
+        };
+        document.getElementById('contentType').onchange = (e) => toggleImageVideoFields(e.target.value);
+    }
+    
+    // Start
+    checkAuth();
+</script>
 </body>
 </html>
